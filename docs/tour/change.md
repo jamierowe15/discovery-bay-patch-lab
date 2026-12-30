@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/issues?q=is%3Aissue"><img src="../img/change.svg" width="96" alt="Real change requests from past runs"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/issues?q=is%3Aissue"><img src="../img/change.svg" width="112" alt="Real change requests from past runs"></a>
 
 # Change
 

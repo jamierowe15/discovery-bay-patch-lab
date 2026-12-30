@@ -1,4 +1,4 @@
-# How the lab fits together
+# <a href="../README.md"><img src="../docs/img/head-map.svg" width="40" align="center" alt="Back"></a> How the lab fits together
 
 Four workflows run on GitHub's machines. Each leaves its evidence on its run page.
 
@@ -48,5 +48,9 @@ flowchart TB
 - **Containers for the fleet, a virtual machine for the kernel.** Containers start in seconds but share the host's kernel, so only a virtual machine can show a reboot.
 - **A practice repository for the drills.** Real repositories change every day. Packages with known faults give each drill one right answer.
 - **An own analysis next to dnf's.** dnf lists what is waiting, but not what is superseded. Comparing both catches mistakes in either.
+
+---
+
+[Front page](../README.md) · [Take the tour](tour/scan.md) · [Monthly procedure](SOP-monthly-patching.md)
 
 <!-- SPDX-License-Identifier: MIT -->

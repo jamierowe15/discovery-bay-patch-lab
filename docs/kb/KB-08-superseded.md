@@ -1,4 +1,4 @@
-# KB-08: Superseded advisories
+# <a href="README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> KB-08: Superseded advisories
 
 | State | Meaning | Action |
 | --- | --- | --- |
@@ -12,5 +12,9 @@
 Until something is installed, a superseded Critical advisory still means the server is exposed, so it still counts against compliance.
 
 **How it is decided:** [engine.py](../../patchlab/engine.py). **Check it with dnf:** `dnf updateinfo list --updates`
+
+---
+
+[Back: KB-07](KB-07-registration.md) · [Knowledge base](README.md) · [Front page](../../README.md)
 
 <!-- SPDX-License-Identifier: MIT -->

@@ -1,4 +1,4 @@
-# KB-03: Dependency conflict
+# <a href="README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> KB-03: Dependency conflict
 
 **Symptom:** `package A requires B = 1.0, but none of the providers can be installed`
 
@@ -13,5 +13,9 @@
 **Take care with** `--allowerasing`, because it may remove the blocking application, and `--nobest`, because it may quietly leave the old library in place.
 
 **Practised in:** drill `dependency` in [drills.sh](../../scripts/drills.sh)
+
+---
+
+[Back: KB-02](KB-02-gpg-key.md) · [Knowledge base](README.md) · [Front page](../../README.md) · [Next: KB-04](KB-04-scanner-disagrees.md)
 
 <!-- SPDX-License-Identifier: MIT -->

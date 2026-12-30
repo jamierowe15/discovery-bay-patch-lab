@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml"><img src="../img/aap.svg" width="96" alt="See the runs"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml"><img src="../img/aap.svg" width="112" alt="See the runs"></a>
 
 # Automation
 

@@ -1,4 +1,4 @@
-# KB-04: dnf and the scanner disagree
+# <a href="README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> KB-04: dnf and the scanner disagree
 
 **Symptom:** dnf says `Nothing to do`, but the scanner still lists the server as vulnerable.
 
@@ -12,5 +12,9 @@
 | The scan is older than the patching | Compare the times | Scan again |
 
 **Practised in:** drill `exclude` in [drills.sh](../../scripts/drills.sh)
+
+---
+
+[Back: KB-03](KB-03-dependency-conflict.md) · [Knowledge base](README.md) · [Front page](../../README.md) · [Next: KB-05](KB-05-kernel-fallback.md)
 
 <!-- SPDX-License-Identifier: MIT -->

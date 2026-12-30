@@ -1,4 +1,4 @@
-# KB-05: Boot the previous kernel
+# <a href="README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> KB-05: Boot the previous kernel
 
 RHEL keeps the last three kernels, so the old one is still there.
 
@@ -12,5 +12,9 @@ If the server does not start at all, pick the older kernel in the GRUB menu from
 The server is vulnerable again on the old kernel, so keep the ticket open and set a date.
 
 **Practised in:** [kernel-lab.sh](../../scripts/kernel-lab.sh)
+
+---
+
+[Back: KB-04](KB-04-scanner-disagrees.md) · [Knowledge base](README.md) · [Front page](../../README.md) · [Next: KB-06](KB-06-rollback.md)
 
 <!-- SPDX-License-Identifier: MIT -->

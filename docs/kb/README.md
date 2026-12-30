@@ -1,4 +1,4 @@
-# Knowledge base
+# <a href="../../README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> Knowledge base
 
 | Symptom | Article |
 | --- | --- |
@@ -10,5 +10,9 @@
 | Application unhealthy after patching | [KB-06: Roll back an update](KB-06-rollback.md) |
 | `Unit has been deleted` or repositories missing on a registered server | [KB-07: Registration is stale](KB-07-registration.md) |
 | Is this advisory already covered by a newer one? | [KB-08: Superseded advisories](KB-08-superseded.md) |
+
+---
+
+[Front page](../../README.md) · [The drills](../tour/drills.md) · [Start: KB-01](KB-01-repository.md)
 
 <!-- SPDX-License-Identifier: MIT -->

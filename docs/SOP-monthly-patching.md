@@ -1,4 +1,4 @@
-# SOP: monthly Linux patching
+# <a href="../README.md"><img src="../docs/img/head-list.svg" width="40" align="center" alt="Back"></a> SOP: monthly Linux patching
 
 **For:** the person doing the patching. **Covers:** RHEL and AlmaLinux 8, 9 and 10. **Time:** about two hours for six servers.
 
@@ -39,5 +39,9 @@
 1. Scan again with `-e stage=after` and run `python -m patchlab report`.
 2. Compare with the first scan. No Critical or Important advisory should be waiting.
 3. Send the summary to the application owners and close the change.
+
+---
+
+[Front page](../README.md) · [Knowledge base](kb/README.md) · [How the lab fits together](ARCHITECTURE.md)
 
 <!-- SPDX-License-Identifier: MIT -->

@@ -1,4 +1,4 @@
-# KB-02: Package signature refused
+# <a href="README.md"><img src="../../docs/img/head-kb.svg" width="40" align="center" alt="Back"></a> KB-02: Package signature refused
 
 **Symptom:** `GPG check FAILED`, `Public key for ... is not installed`, or `Curl error (37)` for a key file
 
@@ -13,5 +13,9 @@
 **Never** set `gpgcheck=0`. The check is what stops a tampered package from being installed.
 
 **Practised in:** drill `gpgkey` in [drills.sh](../../scripts/drills.sh)
+
+---
+
+[Back: KB-01](KB-01-repository.md) · [Knowledge base](README.md) · [Front page](../../README.md) · [Next: KB-03](KB-03-dependency-conflict.md)
 
 <!-- SPDX-License-Identifier: MIT -->

@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/dashboard.html"><img src="../img/report.svg" width="96" alt="Dashboard"></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/dashboard.html"><img src="../img/report.svg" width="112" alt="Dashboard"></a>
 
 # Reports
 

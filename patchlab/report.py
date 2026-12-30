@@ -116,15 +116,15 @@ def _dashboard(d, health):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Discovery Bay patching dashboard</title>
 <style>
-:root{{color-scheme:light dark;--page:#f6f7f9;--card:#fff;--ink:#191919;--muted:#666;--line:#e3e5e8;--before:#f47230;--after:#257de0;--good:#006c10;--bad:#b3261e}}
+:root{{color-scheme:light dark;--page:#f3f9f9;--card:#fff;--ink:#214354;--muted:#4d6a77;--line:#d5e6e7;--before:#eda37e;--after:#74b3bd;--good:#1f6249;--bad:#8d3f2e}}
 @media(prefers-color-scheme:dark){{:root{{--page:#111;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--before:#e76624;--after:#338ced;--good:#0aac23;--bad:#ff8a80}}}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}
 main{{max-width:1080px;margin:auto;padding:32px 20px}}h1{{margin:0;font-size:28px}}h2{{font-size:19px;margin:0 0 12px}}p{{margin:4px 0 16px;color:var(--muted)}}
 .tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}}
-section,.tile{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}}section{{margin-bottom:12px;overflow-x:auto}}
+section,.tile{{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px}}section{{margin-bottom:12px;overflow-x:auto}}
 .tile strong{{display:block;font-size:32px;line-height:1.2}}.tile span{{color:var(--muted);font-size:14px}}
 .row{{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin:14px 0;font-size:14px}}
-.track{{display:flex;align-items:center;gap:8px;height:16px;margin:2px 0;outline-offset:2px}}.track i{{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px}}.track b{{font-weight:500}}
+.track{{display:flex;align-items:center;gap:8px;height:16px;margin:2px 0;outline-offset:2px}}.track i{{display:block;height:12px;border-radius:6px;min-width:2px}}.track b{{font-weight:500}}
 .before{{background:var(--before)}}.after{{background:var(--after)}}.key{{display:flex;gap:18px;font-size:14px;color:var(--muted)}}.key i{{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}}thead th{{color:var(--muted);font-weight:500}}tbody th{{font-weight:500}}
 .good{{color:var(--good)}}.bad{{color:var(--bad)}}

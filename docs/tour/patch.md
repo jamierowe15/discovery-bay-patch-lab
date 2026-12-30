@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="../../playbooks/patch-cycle.yml"><img src="../img/patch.svg" width="96" alt="Read the playbook"></a>
+<a href="../../playbooks/patch-cycle.yml"><img src="../img/patch.svg" width="112" alt="Read the playbook"></a>
 
 # Patch
 

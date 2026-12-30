@@ -4,7 +4,7 @@
 <a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml/badge.svg" alt="Patching lab status"></a>
 <a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/satellite.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/satellite.yml/badge.svg" alt="Satellite track status"></a>
 <a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml/badge.svg" alt="Automation Platform track status"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b6b2f" alt="MIT license"></a>
+<a href="LICENSE"><img src="docs/img/pill-license.svg" height="34" alt="MIT license"></a>
 </p>
 
 Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL. This lab scans them for missing security advisories, raises a change, patches them with Ansible, checks that nothing broke, and reports the result. It runs entirely on GitHub.
@@ -16,27 +16,28 @@ Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL.
 </p>
 
 <p align="center">
-<a href="docs/tour/scan.md"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
-<a href="docs/tour/change.md"><img src="docs/img/change.svg" width="96" alt="Change: the change record"></a>
-<a href="docs/tour/patch.md"><img src="docs/img/patch.svg" width="96" alt="Patch: the Ansible playbook"></a>
-<a href="docs/tour/drills.md"><img src="docs/img/drills.svg" width="96" alt="Drills: six faults, broken and repaired"></a>
-<a href="docs/tour/kernel.md"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
-<a href="docs/tour/satellite.md"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
-<a href="docs/tour/automation.md"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
-<a href="docs/tour/reports.md"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
+<a href="docs/tour/scan.md"><img src="docs/img/scan.svg" width="104" alt="Scan: the advisory analysis"></a>
+<a href="docs/tour/change.md"><img src="docs/img/change.svg" width="104" alt="Change: the change record"></a>
+<a href="docs/tour/patch.md"><img src="docs/img/patch.svg" width="104" alt="Patch: the Ansible playbook"></a>
+<a href="docs/tour/drills.md"><img src="docs/img/drills.svg" width="104" alt="Drills: six faults, broken and repaired"></a>
+<a href="docs/tour/kernel.md"><img src="docs/img/kernel.svg" width="104" alt="Kernel: patch, reboot and fallback"></a>
+<a href="docs/tour/satellite.md"><img src="docs/img/satellite.svg" width="104" alt="Satellite: Foreman with Katello"></a>
+<a href="docs/tour/automation.md"><img src="docs/img/aap.svg" width="104" alt="Automation: the AWX workflow"></a>
+<a href="docs/tour/reports.md"><img src="docs/img/report.svg" width="104" alt="Reports: the dashboard"></a>
 </p>
 
-## Watch a broken update get fixed
+## <a href="docs/tour/drills.md"><img src="docs/img/head-watch.svg" width="38" align="center" alt="The drills"></a> Watch a broken update get fixed
 
 <a href="scripts/drills.sh"><img src="docs/img/terminal.svg" width="100%" alt="Terminal: a dependency conflict is found, traced to a vendor agent, and fixed"></a>
 
 This error is on purpose: a vendor agent refuses to let a vulnerable library go. Watch to the end to see it fixed. This is a shortened transcript. [Read how it is solved](docs/kb/KB-03-dependency-conflict.md).
 
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt="Play the ticket desk"></a>
 
-## How a patching cycle runs
+## <a href="docs/ARCHITECTURE.md"><img src="docs/img/head-cycle.svg" width="38" align="center" alt="How the parts fit together"></a> How a patching cycle runs
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dff2f3","primaryBorderColor":"#a7d6dc","primaryTextColor":"#214e60","lineColor":"#7fb0b8","edgeLabelBackground":"#fdf7e6","tertiaryColor":"#fff3e9"}}}%%
 flowchart LR
   A[Scan six servers] --> B[Raise change]
   B --> C{Approved?}
@@ -49,15 +50,21 @@ flowchart LR
   G -- no --> R
   G -- yes --> H[Scan again]
   H --> I[Report and close]
+  classDef ask fill:#fdf7e6,stroke:#e9d49f,color:#73520f
+  classDef stop fill:#fcd9d0,stroke:#f2bfb2,color:#8d3f2e
+  classDef done fill:#d2eee1,stroke:#b0dcc9,color:#1f6249
+  class C,E,G ask
+  class R stop
+  class I done
 ```
 
 The servers start from old AlmaLinux images and are patched from its public repositories, so the advisories and CVEs are real. Each ticket also looks up the matching Red Hat advisory (RHSA).
 
 [Take the tour](docs/tour/scan.md), or [see how all the parts fit together](docs/ARCHITECTURE.md).
 
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt="Play the ticket desk"></a>
 
-## Could you solve these?
+## <a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/head-quiz.svg" width="38" align="center" alt="The ticket desk"></a> Could you solve these?
 
 <details>
 <summary><b>dnf says "Nothing to do", but the scanner still shows a Critical advisory. Why?</b></summary>
@@ -87,24 +94,44 @@ Probably the server. Red Hat puts fixes into the version it already ships, so th
 `1.0` and `1.10`. A tilde marks a pre-release, and numbers are compared as numbers. [Play the version duel](https://jamierowe15.github.io/discovery-bay-patch-lab/#duel)
 </details>
 
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt="Play the ticket desk"></a>
 
-## What is in it
+## <a href="docs/tour/scan.md"><img src="docs/img/head-parts.svg" width="38" align="center" alt="Take the tour"></a> What is in it
 
 | Part | What happens |
 | --- | --- |
-| **Advisory analysis** | Sorts each advisory into outstanding, superseded, remediated or unavailable. The answer is compared with dnf's own on every server |
-| **Patching** | One advisory by hand, then the fleet with Ansible. Any failed health check stops the run |
-| **Six drills** | Wrong repository address, missing signing key, dependency conflict, forgotten exclude, bad update, and proof that the safety check works. Each is broken, diagnosed and fixed |
-| **Kernel** | A virtual machine is patched, rebooted into the new kernel, sent back to the old one, and returned |
-| **Satellite track** | Foreman with Katello: content views, lifecycle, activation key, advisories per server, a registration repair |
-| **Automation Platform track** | AWX: inventory, credentials, survey, schedule, and a workflow that waits for approval before it patches |
-| **Website** | A playable patching cycle, a ticket desk and a version duel |
-| **Reports** | Web dashboard, Excel workbook and PowerPoint review, all built from the scan |
+| [**Advisory analysis**](docs/tour/scan.md) | Sorts each advisory into outstanding, superseded, remediated or unavailable. The answer is compared with dnf's own on every server |
+| [**Patching**](docs/tour/patch.md) | One advisory by hand, then the fleet with Ansible. Any failed health check stops the run |
+| [**Six drills**](docs/tour/drills.md) | Wrong repository address, missing signing key, dependency conflict, forgotten exclude, bad update, and proof that the safety check works. Each is broken, diagnosed and fixed |
+| [**Kernel**](docs/tour/kernel.md) | A virtual machine is patched, rebooted into the new kernel, sent back to the old one, and returned |
+| [**Satellite track**](docs/tour/satellite.md) | Foreman with Katello: content views, lifecycle, activation key, advisories per server, a registration repair |
+| [**Automation Platform track**](docs/tour/automation.md) | AWX: inventory, credentials, survey, schedule, and a workflow that waits for approval before it patches |
+| [**Website**](https://jamierowe15.github.io/discovery-bay-patch-lab/) | A playable patching cycle, a ticket desk and a version duel |
+| [**Reports**](docs/tour/reports.md) | Web dashboard, Excel workbook and PowerPoint review, all built from the scan |
 
 The [checklist](CHECKLIST.md) lists every skill, how it is tested, and what this lab does not show.
 
-## Run it
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt="Play the ticket desk"></a>
+
+## <a href="docs/ARCHITECTURE.md"><img src="docs/img/head-tools.svg" width="38" align="center" alt="How the parts fit together"></a> Built with
+
+Each one opens the page where it is used.
+
+<p>
+<a href="docs/ARCHITECTURE.md"><img src="docs/img/pill-almalinux.svg" height="42" alt="AlmaLinux 8, 9 and 10"></a>
+<a href="docs/tour/patch.md"><img src="docs/img/pill-ansible.svg" height="42" alt="Ansible"></a>
+<a href="docs/tour/scan.md"><img src="docs/img/pill-python.svg" height="42" alt="Python"></a>
+<a href="docs/tour/satellite.md"><img src="docs/img/pill-satellite.svg" height="42" alt="Foreman with Katello"></a>
+<a href="docs/tour/automation.md"><img src="docs/img/pill-awx.svg" height="42" alt="AWX"></a>
+<a href="docs/tour/change.md"><img src="docs/img/pill-servicenow.svg" height="42" alt="ServiceNow"></a>
+<a href="docs/tour/kernel.md"><img src="docs/img/pill-vm.svg" height="42" alt="Virtual machine"></a>
+<a href="docs/tour/reports.md"><img src="docs/img/pill-office.svg" height="42" alt="Excel and PowerPoint"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions"><img src="docs/img/pill-actions.svg" height="42" alt="GitHub Actions"></a>
+</p>
+
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt="Play the ticket desk"></a>
+
+## <a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions"><img src="docs/img/head-run.svg" width="38" align="center" alt="Open the workflows"></a> Run it
 
 Open **Actions**, choose a workflow, and press **Run workflow**. The Satellite track needs a public repository, because GitHub gives those the larger machines.
 
@@ -119,7 +146,7 @@ scripts/run-lab.sh      # results appear in evidence/
 scripts/fleet-down.sh   # removes the servers
 ```
 
-## Find your way around
+## <a href="docs/ARCHITECTURE.md"><img src="docs/img/head-map.svg" width="38" align="center" alt="How the parts fit together"></a> Find your way around
 
 | Folder | Contents |
 | --- | --- |
@@ -131,11 +158,11 @@ scripts/fleet-down.sh   # removes the servers
 | [`docs`](docs/ARCHITECTURE.md) | Architecture, [procedure](docs/SOP-monthly-patching.md) and [knowledge base](docs/kb/README.md) |
 | [`site`](site) | The website |
 
-## Contribute
+## <a href="CONTRIBUTING.md"><img src="docs/img/head-contribute.svg" width="38" align="center" alt="How to contribute"></a> Contribute
 
 Met a patching fault that is not here? [Suggest a drill](CONTRIBUTING.md).
 
-## License
+## <a href="LICENSE"><img src="docs/img/head-license.svg" width="38" align="center" alt="The license"></a> License
 
 [MIT](LICENSE). Use it, change it, learn from it.
 

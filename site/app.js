@@ -21,9 +21,9 @@ const make = (tag, text, className) => {
 const servers = ['dev el8', 'dev el9', 'dev el10', 'app el8', 'web el9', 'db el10'];
 $('stack').innerHTML = servers.map((name, i) => {
   const x = 366 + i * 80, [role, system] = name.split(' ');
-  return `<rect class="box" x="${x}" y="112" width="70" height="122" rx="5"/><circle class="lamp red" cx="${x + 35}" cy="140" r="10"/>
-    <text x="${x + 35}" y="186" text-anchor="middle" fill="#fff" font-family="monospace" font-size="18">${role}</text>
-    <text x="${x + 35}" y="210" text-anchor="middle" fill="#a9e5df" font-family="monospace" font-size="16">${system}</text>`;
+  return `<rect class="box" x="${x}" y="112" width="70" height="122" rx="16"/><circle class="lamp red" cx="${x + 35}" cy="140" r="10"/>
+    <text x="${x + 35}" y="186" text-anchor="middle" fill="#214e60" font-family="monospace" font-size="18">${role}</text>
+    <text x="${x + 35}" y="210" text-anchor="middle" fill="#4a7582" font-family="monospace" font-size="16">${system}</text>`;
 }).join('');
 const lamps = [...document.querySelectorAll('.lamp')];
 const lamp = (i, color) => lamps[i].setAttribute('class', `lamp ${color}`);

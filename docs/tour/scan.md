@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="../../patchlab/engine.py"><img src="../img/scan.svg" width="96" alt="Read the analysis"></a>
+<a href="../../patchlab/engine.py"><img src="../img/scan.svg" width="112" alt="Read the analysis"></a>
 
 # Scan
 

@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="../kb/KB-05-kernel-fallback.md"><img src="../img/kernel.svg" width="96" alt="How to boot the previous kernel"></a>
+<a href="../kb/KB-05-kernel-fallback.md"><img src="../img/kernel.svg" width="112" alt="How to boot the previous kernel"></a>
 
 # Kernel
 

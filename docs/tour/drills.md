@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-<a href="../kb/README.md"><img src="../img/drills.svg" width="96" alt="Knowledge base"></a>
+<a href="../kb/README.md"><img src="../img/drills.svg" width="112" alt="Knowledge base"></a>
 
 # Drills
 

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 413" role="img" aria-label="A dependency conflict is found, traced to a vendor agent, and fixed by updating both packages together"><!-- SPDX-License-Identifier: MIT -->
 <style>.l{animation:in .25s backwards}@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){.l{animation:none}}</style>
-<rect width="920" height="413" rx="26" fill="#294354"/><path d="M0 46V26Q0 0 26 0H894Q920 0 920 26V46Z" fill="#35566a"/>
-<circle cx="30" cy="23" r="6.5" fill="#f2a79b"/><circle cx="53" cy="23" r="6.5" fill="#f5d198"/><circle cx="76" cy="23" r="6.5" fill="#a5dcbc"/>
+<rect width="920" height="413" rx="26" fill="#1b3444"/><path d="M0 46V26Q0 0 26 0H894Q920 0 920 26V46Z" fill="#28495c"/>
+<circle cx="30" cy="23" r="6.5" fill="#f08b7b"/><circle cx="53" cy="23" r="6.5" fill="#f2bd65"/><circle cx="76" cy="23" r="6.5" fill="#7ccf9f"/>
 <text x="460" y="29" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#cfe6e6">root@dbay-dev-el10</text>
 <g font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" font-size="17">
 <text class="l" style="animation-delay:0.4s" x="32" y="86" fill="#fdfaf5" xml:space="preserve"><tspan fill="#f7d79f"># </tspan>dnf upgrade harbour-tls-1.0-3</text>

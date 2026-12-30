@@ -16,6 +16,7 @@ cp "${LAB_WORK:-.work}/images.txt" "$EVIDENCE/"
 lab check core.fleet pass "Six servers running: $(awk '{print "version " $1 " from " $2}' "$EVIDENCE/images.txt" | paste -sd, | sed 's/,/, /g')"
 
 step 'Scan: which advisories is each server missing?'
+lab exploited
 play playbooks/collect.yml -e stage=before
 lab assess before
 lab crosscheck before

@@ -49,6 +49,12 @@
     ]
   },
   {
+    "skill": "Patch flaws that attackers are known to use first",
+    "checks": [
+      "core.known_exploited"
+    ]
+  },
+  {
     "skill": "Troubleshoot repositories",
     "checks": [
       "core.drill_repository",

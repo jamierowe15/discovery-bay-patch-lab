@@ -30,16 +30,16 @@ def red_hat_says(cve, major=""):
 
 
 def choose(before, limit=12):
-    """Most severe first, with both waiting kinds represented so superseded ones are explained too."""
+    """Known to be exploited first, then most severe, with both waiting kinds represented so superseded ones are explained too."""
     groups = {}
     for finding in before:
         if finding.advisory.kind == "security" and finding.status in ("outstanding", "superseded"):
             groups.setdefault(finding.advisory.id, []).append(finding)
-    ranked = sorted(groups.values(), key=lambda g: (SEVERITY_ORDER[g[0].advisory.severity], -len(g),
+    ranked = sorted(groups.values(), key=lambda g: (not g[0].exploited, SEVERITY_ORDER[g[0].advisory.severity], -len(g),
                                                     g[0].advisory.issued))
     superseded = [g for g in ranked if all(f.status == "superseded" for f in g)][:limit // 3]
     outstanding = [g for g in ranked if any(f.status == "outstanding" for f in g)][:limit - len(superseded)]
-    return outstanding + superseded
+    return sorted(outstanding + superseded, key=lambda g: not g[0].exploited)
 
 
 def write(folder, before, after, change_number):
@@ -81,13 +81,16 @@ def write(folder, before, after, change_number):
         source = f"[{advisory.id}]({advisory.url})" if advisory.url else advisory.id
         (folder / f"{ticket}.md").write_text(
             f"# {ticket}: {advisory.title}\n\n**State:** {state}  \n**Severity:** {advisory.severity}  \n"
+            f"**Known to be exploited:** {', '.join(group[0].exploited) or 'no'}  \n"
             f"**Advisory:** {source}, issued {advisory.issued:%Y-%m-%d}  \n**Change:** {change_number}\n\n"
             f"## CVEs\n" + ("\n".join(cves) or "- none listed") +
             f"\n\n## What Red Hat published for RHEL {major}\n{matching}"
             f"\n\n## Investigation\n{reason}\n\n## Servers\n"
             "| Server | Package | Installed before | Fixed in | Installed now | Result |\n"
             "| --- | --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n", encoding="utf-8")
-        index.append({"ticket": ticket, "advisory": advisory.id, "severity": advisory.severity, "servers": len(group),
+        index.append({"ticket": ticket, "advisory": advisory.id, "severity": advisory.severity,
+                      "exploited": bool(group[0].exploited), "servers": len(group),
+                      
                       "kind": "superseded" if superseded else "confirmed", "state": state})
     lines = "\n".join(f"| [{i['ticket']}]({i['ticket']}.md) | {i['advisory']} | {i['severity']} | {i['servers']} | "
                       f"{i['kind']} | {i['state']} |" for i in index)

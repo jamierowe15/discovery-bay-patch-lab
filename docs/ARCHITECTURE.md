@@ -15,6 +15,7 @@ flowchart TB
   repos[(AlmaLinux public<br>repositories)] --> scan
   repos --> patch
   redhat[(Red Hat<br>security data)] --> report
+  cisa[(CISA list of<br>exploited flaws)] --> engine
   subgraph fleet[Six servers]
     dev[Dev: 8, 9, 10] --> prod[Production: 8, 9, 10]
   end
@@ -34,6 +35,7 @@ flowchart TB
 | Collect | [collect role](../roles/collect/tasks/main.yml) | Uses the same advisory files dnf uses |
 | Compare versions | [evr.py](../patchlab/evr.py) | rpm's own ordering rules, rebuilt in Python |
 | Analyse | [engine.py](../patchlab/engine.py) | How superseded advisories are recognised |
+| Decide what is urgent | [risk.py](../patchlab/risk.py) | An accepted risk ends on its own |
 | Approve | [change.py](../patchlab/change.py) | A change cannot skip a state |
 | Patch | [patch-cycle.yml](../playbooks/patch-cycle.yml) | Dev first, then production one at a time |
 | Compare health | [postcheck role](../roles/postcheck/tasks/main.yml) | Fails if the server is worse than before |

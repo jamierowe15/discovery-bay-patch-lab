@@ -5,28 +5,39 @@ import json
 import sys
 from pathlib import Path
 
-from . import change, checks, engine, report, sources, tickets
+from . import change, checks, engine, report, risk, sources, tickets
 from .evr import EVR
 
 
 def scan(evidence, stage):
     base = Path(evidence) / stage
+    exploited, accepted = risk.catalog(Path(evidence) / "kev.json")[1], risk.exceptions()
     found = {}
     for host in sources.hosts_in(base):
         installed = sources.read_installed(base / host / "rpmqa.tsv")
         found[host] = engine.assess(host, installed, sources.read_advisories(base / host / "updateinfo"),
-                                   sources.read_available(base / host / "available.txt"))
+                                   sources.read_available(base / host / "available.txt"), exploited, accepted)
     if not found:
         raise SystemExit(f"No servers found in {base}")
     return found
 
 
+def cmd_exploited(args):
+    """Fetch the list of flaws attackers are known to use. Without it the scan still works, but the check fails."""
+    path = Path(args.evidence) / "kev.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if risk.download(path):
+        version, cves = risk.catalog(path)
+        print(f"CISA catalog {version}: {len(cves)} vulnerabilities known to be exploited")
+
+
 def cmd_assess(args):
     found = scan(args.evidence, args.stage)
-    print(f"{'server':24}{'outstanding':>12}{'superseded':>12}{'remediated':>12}{'overdue':>9}{'no fix':>8}  compliant")
+    print(f"{'server':24}{'outstanding':>12}{'superseded':>12}{'remediated':>12}{'overdue':>9}{'exploited':>11}{'no fix':>8}  compliant")
     for host, findings in found.items():
         s = engine.host_summary(findings)
-        print(f"{host:24}{s['outstanding']:>12}{s['superseded']:>12}{s['remediated']:>12}{s['overdue']:>9}{s['unavailable']:>8}  "
+        print(f"{host:24}{s['outstanding']:>12}{s['superseded']:>12}{s['remediated']:>12}{s['overdue']:>9}{s['exploited']:>11}"
+              f"{s['unavailable']:>8}  "
               f"{'yes' if s['compliant'] else 'NO'}")
     (Path(args.evidence) / args.stage / "findings.csv").write_text(report.to_csv(found), encoding="utf-8")
 
@@ -110,9 +121,15 @@ def cmd_report(args):
     checks.record(evidence, "core.found_vulnerabilities", waiting(first) > 0,
                   f"{waiting(first)} waiting security advisories found on {len(first)} servers")
     checks.record(evidence, "core.compliance", good == len(last),
-                  f"{good} of {len(last)} servers have no Critical or Important advisory left "
+                  f"{good} of {len(last)} servers have no urgent advisory left "
                   f"(was {sum(s['compliant'] for s in first.values())})")
-    checks.record(evidence, "core.superseded", True,
+    version, _ = risk.catalog(evidence / "kev.json")
+    used = lambda found: {c for f in flat(found) if f.status != "remediated" and not f.accepted for c in f.exploited}
+    checks.record(evidence, "core.known_exploited", bool(version) and not used(after),
+                  f"{len(used(before))} CVEs known to be exploited were waiting, {len(used(after))} are left "
+                  f"(CISA catalog {version})" if version else "The CISA catalog could not be downloaded")
+    checks.record(evidence, "core.superseded",
+                  any(s["superseded"] for s in first.values()) and any(s["remediated"] for s in last.values()),
                   f"{sum(s['superseded'] for s in first.values())} advisories identified as superseded, "
                   f"{sum(s['remediated'] for s in last.values())} as remediated")
     checks.record(evidence, "core.tickets", bool(index) and all(i["state"] == "Resolved" for i in index),
@@ -144,6 +161,7 @@ def main():
         for argument in arguments:
             p.add_argument(argument)
 
+    add("exploited", cmd_exploited)
     add("assess", cmd_assess, "stage")
     add("crosscheck", cmd_crosscheck, "stage")
     add("change-open", cmd_change_open, "file")
@@ -159,4 +177,5 @@ def main():
     args.run(args)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -6,9 +6,12 @@ close it, so it needs a repository change or an accepted exception. It is report
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+from . import risk
+
 SEVERITY_ORDER = {"Critical": 0, "Important": 1, "Moderate": 2, "Low": 3, "None": 4}
 # Days allowed to patch, counted from the day the vendor issued the advisory.
 SLA_DAYS = {"Critical": 15, "Important": 30, "Moderate": 90, "Low": 180}
+EXPLOITED_DAYS = 7  # when attackers already use the flaw, whatever its severity
 
 
 @dataclass
@@ -18,6 +21,8 @@ class Finding:
     status: str
     packages: list = field(default_factory=list)  # (installed Package, fixed Package)
     superseded_by: str = ""
+    exploited: list = field(default_factory=list)  # CVEs attackers are known to use
+    accepted: str = ""  # who accepted the risk, when someone did
 
     @property
     def age(self):
@@ -25,8 +30,14 @@ class Finding:
 
     @property
     def overdue(self):
-        limit = SLA_DAYS.get(self.advisory.severity)
+        limit = EXPLOITED_DAYS if self.exploited else SLA_DAYS.get(self.advisory.severity)
         return self.status in ("outstanding", "superseded") and limit is not None and self.age > limit
+
+    @property
+    def urgent(self):
+        """Keeps the server from being compliant. That a fix is not available yet does not make a server safe."""
+        return (self.advisory.kind == "security" and self.status != "remediated" and not self.accepted
+                and (bool(self.exploited) or self.advisory.severity in ("Critical", "Important")))
 
 
 def _same_product(installed, fixed):
@@ -34,7 +45,7 @@ def _same_product(installed, fixed):
     return installed.stream == fixed.stream
 
 
-def assess(host, installed, advisories, offered=None):
+def assess(host, installed, advisories, offered=None, exploited=frozenset(), exceptions=()):
     matched = {}
     newest = {}
     for advisory in advisories.values():
@@ -70,7 +81,11 @@ def assess(host, installed, advisories, offered=None):
             findings.append(Finding(host, advisory, "superseded", missing, later[0][1]))
         else:
             findings.append(Finding(host, advisory, "outstanding", missing))
-    findings.sort(key=lambda f: (SEVERITY_ORDER[f.advisory.severity], f.advisory.issued, f.advisory.id))
+    for finding in findings:
+        finding.exploited = sorted(exploited.intersection(finding.advisory.cves))
+        entry = risk.accepted(exceptions, host, finding.advisory.id) if finding.status != "remediated" else None
+        finding.accepted = entry["owner"] if entry else ""
+    findings.sort(key=lambda f: (not f.exploited, SEVERITY_ORDER[f.advisory.severity], f.advisory.issued, f.advisory.id))
     return findings
 
 
@@ -81,7 +96,6 @@ def is_security(finding):
 def host_summary(findings):
     security = [f for f in findings if is_security(f)]
     waiting = [f for f in security if f.status in ("outstanding", "superseded")]
-    urgent = [f for f in waiting if f.advisory.severity in ("Critical", "Important")]
     return {
         "outstanding": sum(f.status == "outstanding" for f in security),
         "superseded": sum(f.status == "superseded" for f in security),
@@ -93,5 +107,7 @@ def host_summary(findings):
         "low": sum(f.advisory.severity in ("Low", "None") for f in waiting),
         "overdue": sum(f.overdue for f in waiting),
         "cves": len({c for f in waiting for c in f.advisory.cves}),
-        "compliant": not urgent,
+        "exploited": len({c for f in waiting for c in f.exploited}),
+        "accepted": sum(bool(f.accepted) for f in security),
+        "compliant": not any(f.urgent for f in security),
     }

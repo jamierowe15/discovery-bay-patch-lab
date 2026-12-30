@@ -4,11 +4,12 @@
 
 ## Before the window
 
-1. Scan: `ansible-playbook playbooks/collect.yml -e stage=before -e evidence_dir=$PWD/evidence`
-2. Read the result: `python -m patchlab assess before`. Note every Critical and Important advisory.
-3. Raise a change. It needs a reason, risk, steps, test plan, backout plan, server list and window.
-4. Tell the application owners when their servers restart, and get their agreement.
-5. Confirm a snapshot or backup exists for every production server.
+1. Fetch the list of exploited flaws: `python -m patchlab exploited`
+2. Scan: `ansible-playbook playbooks/collect.yml -e stage=before -e evidence_dir=$PWD/evidence`
+3. Read the result: `python -m patchlab assess before`. Note what is known to be exploited, then Critical and Important. No fix? [Accept the risk with an end date](kb/KB-09-risk.md).
+4. Raise a change. It needs a reason, risk, steps, test plan, backout plan, server list and window.
+5. Tell the application owners when their servers restart, and get their agreement.
+6. Confirm a snapshot or backup exists for every production server.
 
 ## In the window
 
@@ -37,7 +38,7 @@
 ## After the window
 
 1. Scan again with `-e stage=after` and run `python -m patchlab report`.
-2. Compare with the first scan. No Critical or Important advisory should be waiting.
+2. Compare with the first scan. Nothing urgent should be open.
 3. Send the summary to the application owners and close the change.
 
 ---

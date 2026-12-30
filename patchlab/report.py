@@ -15,12 +15,12 @@ from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
 from pptx.util import Inches, Pt
 
-from .engine import SLA_DAYS, host_summary
+from .engine import EXPLOITED_DAYS, SLA_DAYS, host_summary
 
 BEFORE, AFTER = "F47230", "257DE0"
 INK, MUTED = "191919", "666666"
 COLUMNS = ["Server", "Advisory", "Type", "Severity", "Status", "Superseded by", "Issued", "Age (days)", "Overdue",
-           "CVEs", "Red Hat advisory", "Package", "Installed", "Fixed in"]
+           "Known exploited", "Accepted by", "Urgent", "CVEs", "Red Hat advisory", "Package", "Installed", "Fixed in"]
 
 
 def _rows(found):
@@ -28,7 +28,9 @@ def _rows(found):
         for f in findings:
             installed, fixed = f.packages[0]
             yield [host, f.advisory.id, f.advisory.kind, f.advisory.severity, f.status, f.superseded_by,
-                   f"{f.advisory.issued:%Y-%m-%d}", f.age, "yes" if f.overdue else "", " ".join(f.advisory.cves), " ".join(f.advisory.red_hat),
+                   f"{f.advisory.issued:%Y-%m-%d}", f.age, "yes" if f.overdue else "",
+                   " ".join(f.exploited), f.accepted, "yes" if f.urgent else "", " ".join(f.advisory.cves),
+                   " ".join(f.advisory.red_hat),
                    fixed.name, str(installed.evr), str(fixed.evr)]
 
 
@@ -58,7 +60,9 @@ def facts(before, after, record, index):
         "critical": total(first, "critical"), "important": total(first, "important"),
         "superseded": total(first, "superseded"), "overdue_before": total(first, "overdue"),
         "overdue_after": total(last, "overdue"), "cves_closed": len(cves - left),
-        "unavailable": total(last, "unavailable"),
+        "unavailable": total(last, "unavailable"), "accepted": total(last, "accepted"),
+        "exploited_before": len({c for fs in before.values() for f in fs if f.status != "remediated" for c in f.exploited}),
+        "exploited_after": len({c for fs in after.values() for f in fs if f.status != "remediated" for c in f.exploited}),
         "compliant_before": sum(s["compliant"] for s in first.values()),
         "compliant_after": sum(s["compliant"] for s in last.values()), "servers": len(first),
         "when": f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
@@ -82,12 +86,14 @@ def _summary(d):
     return (f"## Patching result for {d['record']['number']}\n\n"
             f"**{d['compliant_after']} of {d['servers']} servers compliant**, up from {d['compliant_before']}. "
             f"Waiting security advisories went from {d['waiting_before']} to {d['waiting_after']}, "
-            f"closing {d['cves_closed']} different CVEs.\n\n"
+            f"closing {d['cves_closed']} different CVEs. "
+            f"CVEs that attackers are known to use went from {d['exploited_before']} to {d['exploited_after']}.\n\n"
             f"| Server | Waiting before | Waiting after | Result |\n| --- | ---: | ---: | --- |\n{rows}\n\n"
-            "Compliant means no Critical or Important advisory is waiting. "
+            "Compliant means nothing urgent is open: no Critical, Important or known exploited advisory, unless its risk was accepted. "
             "Counts are per server, so one advisory on three servers counts three times.\n"
             + (f"\n{d['unavailable']} further findings have no fixed build in the enabled repositories. "
-               "They are listed as unavailable in findings-after.csv.\n" if d["unavailable"] else ""))
+               "They are listed as unavailable in findings-after.csv.\n" if d["unavailable"] else "")
+            + (f"\n{d['accepted']} findings are accepted risks, listed in exceptions.json.\n" if d["accepted"] else ""))
 
 
 def _dashboard(d, health):
@@ -108,7 +114,7 @@ def _dashboard(d, health):
         table.append(f"<tr><th scope=row>{name}</th>{state}<td>{html.escape(info.get('os') or '')}</td>"
                      f"<td>{a['critical']}</td><td>{a['important']}</td><td>{a['superseded']}</td>"
                      f"<td>{_waiting(b)}</td><td>{b['remediated']}</td><td>{info.get('app_status', '')}</td></tr>")
-    tickets = "".join(f"<tr><th scope=row>{t['ticket']}</th><td>{t['advisory']}</td><td>{t['severity']}</td>"
+    tickets = "".join(f"<tr><th scope=row>{t['ticket']}</th><td>{t['advisory']}</td><td>{t['severity']}</td><td>{'yes' if t['exploited'] else ''}</td>"
                       f"<td>{t['servers']}</td><td>{t['kind']}</td><td>{t['state']}</td></tr>" for t in d["tickets"])
     log = "".join(f"<tr><td>{e['time']}</td><td>{e['state']}</td><td>{html.escape(e['note'])}</td></tr>"
                   for e in d["record"]["log"])
@@ -116,11 +122,11 @@ def _dashboard(d, health):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Discovery Bay patching dashboard</title>
 <style>
-:root{{color-scheme:light dark;--page:#f3f9f9;--card:#fff;--ink:#214354;--muted:#4d6a77;--line:#d5e6e7;--before:#eda37e;--after:#74b3bd;--good:#1f6249;--bad:#8d3f2e}}
+:root{{color-scheme:light dark;--page:#e9f3f4;--card:#fff;--ink:#16384a;--muted:#3f5f6d;--line:#bcd6d9;--before:#e5875a;--after:#3f9aa6;--good:#1f6249;--bad:#8d3f2e}}
 @media(prefers-color-scheme:dark){{:root{{--page:#111;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--before:#e76624;--after:#338ced;--good:#0aac23;--bad:#ff8a80}}}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}
 main{{max-width:1080px;margin:auto;padding:32px 20px}}h1{{margin:0;font-size:28px}}h2{{font-size:19px;margin:0 0 12px}}p{{margin:4px 0 16px;color:var(--muted)}}
-.tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}}
+.tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}}
 section,.tile{{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px}}section{{margin-bottom:12px;overflow-x:auto}}
 .tile strong{{display:block;font-size:32px;line-height:1.2}}.tile span{{color:var(--muted);font-size:14px}}
 .row{{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin:14px 0;font-size:14px}}
@@ -136,13 +142,14 @@ table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{text-align:lef
 <div class="tile"><strong>{d['compliant_after']} of {d['servers']}</strong><span>servers compliant, was {d['compliant_before']}</span></div>
 <div class="tile"><strong>{d['waiting_after']}</strong><span>security advisories waiting, was {d['waiting_before']}</span></div>
 <div class="tile"><strong>{d['cves_closed']}</strong><span>different CVEs closed</span></div>
+<div class="tile"><strong>{d['exploited_after']}</strong><span>CVEs attackers are known to use, was {d['exploited_before']}</span></div>
 <div class="tile"><strong>{d['overdue_after']}</strong><span>past their deadline, was {d['overdue_before']}</span></div></div>
 <section><h2>Security advisories waiting on each server</h2>
 <div class="key"><span><i class="before"></i>Before patching</span><span><i class="after"></i>After patching</span></div>{''.join(bars)}</section>
 <section><h2>Servers</h2><table><thead><tr><th>Server</th><th>Result</th><th>System now</th><th>Critical<br>before</th><th>Important<br>before</th><th>Superseded<br>before</th><th>Waiting<br>now</th><th>Remediated<br>now</th><th>App</th></tr></thead><tbody>{''.join(table)}</tbody></table></section>
-<section><h2>Vulnerability tickets</h2><table><thead><tr><th>Ticket</th><th>Advisory</th><th>Severity</th><th>Servers</th><th>Finding</th><th>State</th></tr></thead><tbody>{tickets}</tbody></table></section>
+<section><h2>Vulnerability tickets</h2><table><thead><tr><th>Ticket</th><th>Advisory</th><th>Severity</th><th>Known<br>exploited</th><th>Servers</th><th>Finding</th><th>State</th></tr></thead><tbody>{tickets}</tbody></table></section>
 <section><h2>Change log</h2><table><thead><tr><th>Time</th><th>State</th><th>Note</th></tr></thead><tbody>{log}</tbody></table></section>
-<p>Compliant means no Critical or Important advisory is waiting. Deadlines from the day an advisory is issued: Critical {SLA_DAYS['Critical']} days, Important {SLA_DAYS['Important']}, Moderate {SLA_DAYS['Moderate']}, Low {SLA_DAYS['Low']}. These are practice values.{' ' + str(d['unavailable']) + ' further findings have no fixed build in the enabled repositories.' if d['unavailable'] else ''}</p>
+<p>Compliant means nothing urgent is open: no Critical, Important or known exploited advisory, unless its risk was accepted. Deadlines from the day an advisory is issued: known exploited {EXPLOITED_DAYS} days, Critical {SLA_DAYS['Critical']} days, Important {SLA_DAYS['Important']}, Moderate {SLA_DAYS['Moderate']}, Low {SLA_DAYS['Low']}. These are practice values.{' ' + str(d['unavailable']) + ' further findings have no fixed build in the enabled repositories.' if d['unavailable'] else ''}</p>
 </main><div id="tip" role="status"></div><script>
 const tip=document.getElementById('tip');
 document.querySelectorAll('[data-tip]').forEach(e=>{{
@@ -231,8 +238,8 @@ def _slides(path, d):
     for i, (big, small) in enumerate(tiles):
         text(page, 0.7 + i * 3.05, 2.4, 2.8, big, 48, AFTER, True)
         text(page, 0.7 + i * 3.05, 3.5, 2.7, small, 18, MUTED)
-    text(page, 0.7, 5.6, 11.5, f"Linux patching review, change {d['record']['number']}, {d['when']}. Compliant means no "
-         "Critical or Important advisory is waiting.", 14, MUTED)
+    text(page, 0.7, 5.6, 11.5, f"Linux patching review, change {d['record']['number']}, {d['when']}. Compliant means "
+         "nothing urgent is open.", 14, MUTED)
 
     page = slide(f"Waiting security advisories fell from {d['waiting_before']} to {d['waiting_after']}")
     data = CategoryChartData()
@@ -278,7 +285,7 @@ def _slides(path, d):
     left = d["waiting_after"]
     text(page, 0.7, 1.7, 11.5, [
         f"Close the {left} advisories still waiting." if left else "Keep the count at zero with a monthly patching cycle.",
-        "Patch Critical advisories within 15 days and Important within 30, and report the misses.",
+        "Patch known exploited flaws within 7 days, Critical within 15 and Important within 30, and report the misses.",
         "Move more servers from manual patching to automated jobs.",
         "Review the oldest release for an upgrade plan before its support ends."], 22)
     deck.save(path)

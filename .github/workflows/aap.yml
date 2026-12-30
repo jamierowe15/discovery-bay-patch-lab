@@ -2,6 +2,8 @@
 name: Automation Platform track
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '20 8 17 * *' # once a month, so a change elsewhere is noticed
 permissions:
   contents: read
 concurrency:

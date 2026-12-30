@@ -11,6 +11,8 @@ Every line is tested on each run. The run page of the workflow shows the result 
 | Validate before and after | Application, services, ports, failed units, disk, repositories, dependencies | `core.drill_gate` `core.crosscheck_after` |
 | Kernel patching | Real virtual machine: patch, reboot, fall back, return | `kernel.patched` `kernel.healthy` `kernel.fallback` |
 | Outstanding, superseded and remediated advisories on versions 8, 9 and 10 | Own analysis, compared with dnf's answer on every server | `core.fleet` `core.superseded` `core.compliance` |
+| Known exploited flaws first | CISA's catalog of exploited vulnerabilities is matched to every server. These get the shortest deadline and the first tickets | `core.known_exploited` |
+| Risk that has to be accepted | [exceptions.json](exceptions.json): owner, reason and an end date. An expired entry stops counting on its own | `Tests and style checks` job |
 | Repository problems | Wrong address, missing signing key | `core.drill_repository` `core.drill_gpgkey` |
 | Dependency problems | A vendor agent that insists on the vulnerable library | `core.drill_dependency` |
 | Failed or hidden updates | A forgotten exclude, and a bad update rolled back | `core.drill_exclude` `core.drill_rollback` |
@@ -19,7 +21,7 @@ Every line is tested on each run. The run page of the workflow shows the result 
 | Server registration problems | Server deleted in Satellite, then cleaned and registered again | `satellite.registration_drill` |
 | Automation Platform | AWX: project, inventory, credential, survey, monthly schedule, approval, patch job | `aap.installed` `aap.configured` `aap.workflow` |
 | Git for playbooks | Playbooks, tests and style checks run on every push | `Tests and style checks` job |
-| Procedures and knowledge articles | [Monthly patching SOP](docs/SOP-monthly-patching.md) and [eight articles](docs/kb/README.md) | Read them |
+| Procedures and knowledge articles | [Monthly patching SOP](docs/SOP-monthly-patching.md) and [nine articles](docs/kb/README.md) | Read them |
 | Reports and presentations | Dashboard, Excel workbook and PowerPoint review, built from the scan | `core.reports` |
 
 ## What this lab does not show

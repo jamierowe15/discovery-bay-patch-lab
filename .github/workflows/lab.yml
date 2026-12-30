@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'site/**', '.github/ISSUE_TEMPLATE/**', '.github/workflows/site.yml']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'site/**']
   workflow_dispatch:
   schedule:
     - cron: '20 7 15 * *' # once a month, like a real patching cycle
 permissions:
   contents: read
 concurrency:
-  group: lab
+  group: lab-${{ github.ref }}
 defaults:
   run:
     shell: bash
@@ -32,6 +34,7 @@ jobs:
   fleet:
     name: Six servers, one patching cycle
     needs: tests
+    if: github.event_name != 'pull_request' # a suggested change gets the tests, not a change record
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -68,6 +71,7 @@ jobs:
   kernel:
     name: Kernel patch, reboot and fallback
     needs: tests
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

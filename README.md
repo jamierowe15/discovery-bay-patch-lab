@@ -37,7 +37,7 @@ This error is on purpose: a vendor agent refuses to let a vulnerable library go.
 ## <a href="docs/ARCHITECTURE.md"><img src="docs/img/head-cycle.svg" width="38" align="center" alt="How the parts fit together"></a> How a patching cycle runs
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dff2f3","primaryBorderColor":"#a7d6dc","primaryTextColor":"#214e60","lineColor":"#7fb0b8","edgeLabelBackground":"#fdf7e6","tertiaryColor":"#fff3e9"}}}%%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#9bd8df","primaryBorderColor":"#3f9aa6","primaryTextColor":"#0b444d","lineColor":"#4d8d98","edgeLabelBackground":"#fdf7e6","tertiaryColor":"#fff3e9"}}}%%
 flowchart LR
   A[Scan six servers] --> B[Raise change]
   B --> C{Approved?}
@@ -50,9 +50,9 @@ flowchart LR
   G -- no --> R
   G -- yes --> H[Scan again]
   H --> I[Report and close]
-  classDef ask fill:#fdf7e6,stroke:#e9d49f,color:#73520f
-  classDef stop fill:#fcd9d0,stroke:#f2bfb2,color:#8d3f2e
-  classDef done fill:#d2eee1,stroke:#b0dcc9,color:#1f6249
+  classDef ask fill:#f8dc97,stroke:#cda03c,color:#573b04
+  classDef stop fill:#f8b3a2,stroke:#cf6a54,color:#5f1f12
+  classDef done fill:#a4dcc0,stroke:#4aa27c,color:#0f4530
   class C,E,G ask
   class R stop
   class I done
@@ -101,6 +101,8 @@ Probably the server. Red Hat puts fixes into the version it already ships, so th
 | Part | What happens |
 | --- | --- |
 | [**Advisory analysis**](docs/tour/scan.md) | Sorts each advisory into outstanding, superseded, remediated or unavailable. The answer is compared with dnf's own on every server |
+| [**Known exploited first**](docs/kb/KB-09-risk.md) | Flaws that attackers are known to use, from CISA's catalog, get the shortest deadline and the first tickets |
+| [**Accepted risk**](docs/kb/KB-09-risk.md) | When there is no fix yet, someone signs for it, with an end date |
 | [**Patching**](docs/tour/patch.md) | One advisory by hand, then the fleet with Ansible. Any failed health check stops the run |
 | [**Six drills**](docs/tour/drills.md) | Wrong repository address, missing signing key, dependency conflict, forgotten exclude, bad update, and proof that the safety check works. Each is broken, diagnosed and fixed |
 | [**Kernel**](docs/tour/kernel.md) | A virtual machine is patched, rebooted into the new kernel, sent back to the old one, and returned |

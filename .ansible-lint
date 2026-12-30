@@ -1,0 +1,6 @@
+profile: production
+exclude_paths: [.work/, evidence/, .github/, aap/, inventory/]
+skip_list:
+  - package-latest              # installing the latest fixed build is the whole point of patching
+  - var-naming[no-role-prefix]  # the roles hand facts such as health_now to each other on purpose
+  - ignore-errors               # the health snapshot reports problems itself

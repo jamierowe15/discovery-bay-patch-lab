@@ -1,0 +1,10 @@
+# Last step of the Automation Platform workflow. Runs only after someone approves.
+- name: Patch the servers one at a time
+  hosts: all
+  serial: 1
+  any_errors_fatal: true
+  gather_facts: true
+  roles:
+    - precheck
+    - patch
+    - postcheck

@@ -1,0 +1,6 @@
+# First step of the Automation Platform workflow: changes nothing.
+- name: Check that the servers can be patched
+  hosts: all
+  gather_facts: true
+  roles:
+    - precheck

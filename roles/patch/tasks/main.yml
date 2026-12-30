@@ -1,0 +1,53 @@
+# patch_scope: security = advisories marked security only, full = everything.
+- name: "Patch and restart ({{ patch_scope | default('security') }})"
+  block:
+    - name: Install updates
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        security: "{{ patch_scope | default('security') == 'security' }}"
+      register: patched
+
+    - name: Show what changed
+      ansible.builtin.debug:
+        msg: "{{ patched.results | default([]) | select('match', '^Installed') | list | length }} packages installed"
+
+    - name: Restart the application so it loads the new libraries
+      ansible.builtin.systemd:
+        name: harbour
+        state: restarted
+      when:
+        - patched is changed
+        - app_url | default('') | length > 0
+
+    - name: See whether a reboot is needed
+      when: allow_reboot | default(false)
+      block:
+        - name: Install the tool that knows
+          ansible.builtin.dnf:
+            name: yum-utils
+            state: present
+
+        - name: Ask it
+          ansible.builtin.command: needs-restarting -r
+          register: reboot_needed
+          changed_when: false
+          failed_when: reboot_needed.rc not in [0, 1]
+
+        - name: Reboot into the new kernel
+          ansible.builtin.reboot:
+            reboot_timeout: 600
+          when: reboot_needed.rc == 1
+  rescue:
+    - name: Keep the last lines of the dnf log
+      ansible.builtin.command: tail -40 /var/log/dnf.log
+      register: dnf_log
+      changed_when: false
+      failed_when: false
+
+    - name: Stop here. The backout step in the change record applies.
+      ansible.builtin.fail:
+        msg:
+          - "Patching failed on {{ inventory_hostname }}: {{ ansible_failed_result.msg | default('see the log') }}"
+          - "To go back: dnf history undo last (transaction before patching was {{ last_transaction.stdout | default('unknown') }})"
+          - "{{ dnf_log.stdout_lines | default([]) }}"

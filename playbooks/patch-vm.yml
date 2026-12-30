@@ -1,0 +1,7 @@
+- name: Patch a virtual machine and reboot it into the new kernel
+  hosts: all
+  gather_facts: true
+  roles:
+    - precheck
+    - patch
+    - postcheck

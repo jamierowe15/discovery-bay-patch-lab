@@ -1,0 +1,43 @@
+# Stops before anything changes if the server is not fit to be patched.
+- name: Take a health snapshot
+  ansible.builtin.include_role:
+    name: health
+
+- name: Keep it for the comparison after patching
+  ansible.builtin.set_fact:
+    health_before: "{{ health_now }}"
+
+- name: The server is fit to be patched
+  ansible.builtin.assert:
+    that:
+      - health_before.app_status in [200, none]
+      - health_before.free_mb['/var'] > (min_free_mb | default(1024))
+    fail_msg: "Not patching {{ inventory_hostname }}: {{ health_before | to_json }}"
+    success_msg: "Application answers and /var has {{ health_before.free_mb['/var'] }} MB free"
+
+- name: No other package transaction is running
+  ansible.builtin.shell: grep -lx -e dnf -e dnf-3 -e yum -e rpm /proc/[0-9]*/comm 2>/dev/null
+  register: busy
+  changed_when: false
+  failed_when: busy.rc == 0
+  until: busy.rc != 0
+  retries: 12
+  delay: 10
+
+- name: Every enabled repository answers
+  ansible.builtin.command: dnf -q makecache --refresh
+  changed_when: false
+  register: repositories
+  until: repositories.rc == 0
+  retries: 3
+  delay: 15
+
+- name: Remember the last transaction, for the rollback plan
+  ansible.builtin.shell: |
+    set -o pipefail
+    dnf -q -C history list | awk '$1 ~ /^[0-9]+$/ {print $1; exit}'
+  args:
+    executable: /bin/bash
+  register: last_transaction
+  changed_when: false
+  failed_when: false

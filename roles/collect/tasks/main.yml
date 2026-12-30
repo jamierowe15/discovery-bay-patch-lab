@@ -1,0 +1,86 @@
+# Copies what the server knows about itself to evidence/<stage>/<server>/ on the control node.
+- name: Make the evidence folder
+  ansible.builtin.file:
+    path: "{{ evidence_dir }}/{{ stage }}/{{ inventory_hostname }}/updateinfo"
+    state: directory
+    mode: "0755"
+  delegate_to: localhost
+  become: false
+
+- name: Refresh repository metadata
+  ansible.builtin.command: dnf -q makecache --refresh
+  changed_when: false
+  register: makecache
+  until: makecache.rc == 0
+  retries: 3
+  delay: 15
+
+- name: List installed packages
+  ansible.builtin.command:
+    argv:
+      - rpm
+      - -qa
+      - --qf
+      - '%{NAME}\t%{EPOCHNUM}\t%{VERSION}\t%{RELEASE}\t%{ARCH}\t%{MODULARITYLABEL}\t%{INSTALLTIME}\n'
+  changed_when: false
+  register: rpmqa
+
+- name: Ask dnf for its own list of waiting advisories
+  ansible.builtin.command: dnf -q -C updateinfo list --updates
+  changed_when: false
+  register: dnf_list
+
+- name: List the newest build each repository offers
+  ansible.builtin.command: dnf -q -C repoquery --latest-limit=1 --qf '%{name}|%{epoch}|%{version}|%{release}|%{arch}'
+  changed_when: false
+  register: available
+
+- name: Save the lists
+  ansible.builtin.copy:
+    content: "{{ item.text }}\n"
+    dest: "{{ evidence_dir }}/{{ stage }}/{{ inventory_hostname }}/{{ item.file }}"
+    mode: "0644"
+  loop:
+    - { file: rpmqa.tsv, text: "{{ rpmqa.stdout }}" }
+    - { file: dnf-updateinfo.txt, text: "{{ dnf_list.stdout }}" }
+    - { file: available.txt, text: "{{ available.stdout }}" }
+  loop_control:
+    label: "{{ item.file }}"
+  delegate_to: localhost
+  become: false
+
+- name: Find the enabled repositories
+  ansible.builtin.command: dnf -q -C repolist --enabled
+  changed_when: false
+  register: repolist
+
+- name: Find the advisory files dnf downloaded
+  ansible.builtin.find:
+    paths: /var/cache/dnf
+    patterns: "*updateinfo.xml*"
+    recurse: true
+  register: updateinfo
+
+- name: Copy the advisory files of enabled repositories
+  ansible.builtin.fetch:
+    src: "{{ item.path }}"
+    dest: "{{ evidence_dir }}/{{ stage }}/{{ inventory_hostname }}/updateinfo/{{ item.path | dirname | dirname | basename }}-{{ item.path | basename }}"
+    flat: true
+  loop: "{{ updateinfo.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  when: (item.path | dirname | dirname | basename | regex_replace('-[0-9a-f]{16}$', '')) in enabled_repos
+  vars:
+    enabled_repos: "{{ repolist.stdout_lines | map('split') | map('first') | list }}"
+
+- name: Take a health snapshot
+  ansible.builtin.include_role:
+    name: health
+
+- name: Save the health snapshot
+  ansible.builtin.copy:
+    content: "{{ health_now | to_nice_json }}\n"
+    dest: "{{ evidence_dir }}/{{ stage }}/{{ inventory_hostname }}/health.json"
+    mode: "0644"
+  delegate_to: localhost
+  become: false

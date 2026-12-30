@@ -1,0 +1,10 @@
+# One server of the practice fleet. BASE is an old Red Hat UBI "init" image, so it starts out of date on purpose.
+ARG BASE
+FROM ${BASE}
+COPY app.py /opt/harbour/app.py
+COPY harbour.service /etc/systemd/system/harbour.service
+# /sys and /proc belong to the host, so rpm must not try to change them during an upgrade.
+RUN mkdir -p /etc/rpm /etc/harbour \
+ && echo '%_netsharedpath /sys:/proc' > /etc/rpm/macros.lab \
+ && systemctl enable harbour.service
+CMD ["/usr/lib/systemd/systemd"]

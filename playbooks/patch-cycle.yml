@@ -1,0 +1,31 @@
+# Dev first. Production only starts when every dev server passed, and goes one server at a time.
+- name: The change must be approved
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Read the change record
+      ansible.builtin.set_fact:
+        change: "{{ lookup('ansible.builtin.file', change_file) | from_json }}"
+
+    - name: Only patch during an approved change
+      ansible.builtin.assert:
+        that: change.state == 'Implement'
+        fail_msg: "{{ change.number }} is in state {{ change.state }}. Patching needs state Implement."
+        success_msg: "{{ change.number }} is approved and in progress"
+
+- name: Patch dev
+  hosts: dev
+  any_errors_fatal: true
+  gather_facts: true
+  roles: &steps
+    - precheck
+    - patch
+    - postcheck
+
+- name: Patch production, one server at a time
+  hosts: prod
+  serial: 1
+  any_errors_fatal: true
+  gather_facts: true
+  roles: *steps

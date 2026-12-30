@@ -1,0 +1,41 @@
+# SOP: monthly Linux patching
+
+**For:** the person doing the patching. **Covers:** RHEL 8, 9 and 10. **Time:** about two hours for six servers.
+
+## Before the window
+
+1. Scan: `ansible-playbook playbooks/collect.yml -e stage=before -e evidence_dir=$PWD/evidence`
+2. Read the result: `python -m patchlab assess before`. Note every Critical and Important advisory.
+3. Raise a change. It needs a reason, risk, steps, test plan, backout plan, server list and window.
+4. Tell the application owners when their servers restart, and get their agreement.
+5. Confirm a snapshot or backup exists for every production server.
+
+## In the window
+
+1. Move the change to **Implement**. The playbook refuses to start in any other state.
+2. Run `ansible-playbook playbooks/patch-cycle.yml -e change_file=$PWD/evidence/change.json`
+3. Watch dev finish. If a dev server fails, production does not start.
+4. Production is patched one server at a time. If one fails, the run stops there.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Application answers 200 | Required | Required |
+| Space in `/var` | At least 1 GB | |
+| Another dnf or rpm running | Must not be | |
+| Repositories answer | Required | |
+| Services and ports | Recorded | None missing |
+| Failed units and dependency problems | Recorded | None new |
+
+## If something fails
+
+1. Stop. Do not patch the next server.
+2. Find the fault in the [knowledge base](kb/README.md).
+3. If it is not fixed within 30 minutes, back out: `dnf history undo last`, restart the application, run the checks again.
+4. If a server misbehaves on a new kernel, [boot the previous one](kb/KB-05-kernel-fallback.md).
+5. Write what happened in the change.
+
+## After the window
+
+1. Scan again with `-e stage=after` and run `python -m patchlab report`.
+2. Compare with the first scan. No Critical or Important advisory should be waiting.
+3. Send the summary to the application owners and close the change.

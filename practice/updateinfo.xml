@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<updates>
+  <update from="practice@dbay.lab" status="final" type="security" version="1">
+    <id>DBSA-2026:0001</id>
+    <title>Important: harbour-tls security update</title>
+    <severity>Important</severity>
+    <issued date="2026-03-02 09:00:00"/>
+    <description>Invented advisory. Fixed in 1.0-2.</description>
+    <references><reference href="https://example.invalid/1" id="CVE-0000-0001" title="CVE-0000-0001" type="cve"/></references>
+    <pkglist><collection short="practice"><name>practice</name>
+      <package name="harbour-tls" version="1.0" release="2" epoch="0" arch="noarch" src="harbour-tls-1.0-2.src.rpm"><filename>harbour-tls-1.0-2.noarch.rpm</filename></package>
+    </collection></pkglist>
+  </update>
+  <update from="practice@dbay.lab" status="final" type="security" version="1">
+    <id>DBSA-2026:0002</id>
+    <title>Critical: harbour-tls security update</title>
+    <severity>Critical</severity>
+    <issued date="2026-10-05 09:00:00"/>
+    <description>Invented advisory. Fixed in 1.0-3, which also contains the fix from DBSA-2026:0001.</description>
+    <references><reference href="https://example.invalid/2" id="CVE-0000-0002" title="CVE-0000-0002" type="cve"/></references>
+    <pkglist><collection short="practice"><name>practice</name>
+      <package name="harbour-tls" version="1.0" release="3" epoch="0" arch="noarch" src="harbour-tls-1.0-3.src.rpm"><filename>harbour-tls-1.0-3.noarch.rpm</filename></package>
+    </collection></pkglist>
+  </update>
+  <update from="practice@dbay.lab" status="final" type="bugfix" version="1">
+    <id>DBBA-2026:0003</id>
+    <title>harbour-config bug fix update</title>
+    <severity>None</severity>
+    <issued date="2026-11-09 09:00:00"/>
+    <description>Invented advisory. Ships a faulty setting on purpose, for the rollback drill.</description>
+    <references/>
+    <pkglist><collection short="practice"><name>practice</name>
+      <package name="harbour-config" version="1.1" release="1" epoch="0" arch="noarch" src="harbour-config-1.1-1.src.rpm"><filename>harbour-config-1.1-1.noarch.rpm</filename></package>
+    </collection></pkglist>
+  </update>
+</updates>

@@ -1,0 +1,15 @@
+# Sets health_now: a snapshot of services, ports, disk, packages and the application.
+- name: Take a health snapshot
+  ansible.builtin.script:
+    cmd: "health.py {{ app_url | default('') }}"
+    executable: "{{ ansible_python.executable }}"
+  register: health_raw
+  changed_when: false
+  until: (health_raw.stdout_lines | last | from_json).app_status in [200, none]
+  retries: "{{ health_retries | default(6) }}"
+  delay: 5
+  ignore_errors: true
+
+- name: Remember the snapshot
+  ansible.builtin.set_fact:
+    health_now: "{{ health_raw.stdout_lines | last | from_json }}"

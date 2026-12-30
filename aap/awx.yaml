@@ -1,0 +1,12 @@
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+metadata:
+  name: awx
+  namespace: awx
+spec:
+  service_type: nodeport
+  nodeport_port: 30080
+  postgres_data_volume_init: true
+  web_resource_requirements: {requests: {cpu: 50m, memory: 256Mi}}
+  task_resource_requirements: {requests: {cpu: 50m, memory: 256Mi}}
+  ee_resource_requirements: {requests: {cpu: 50m, memory: 64Mi}}

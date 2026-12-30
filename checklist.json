@@ -1,0 +1,18 @@
+[
+  {"skill": "Create, coordinate and close change requests for OS patching", "checks": ["core.change_lifecycle"]},
+  {"skill": "Investigate and resolve vulnerability tickets using advisories, CVEs and installed packages", "checks": ["core.found_vulnerabilities", "core.tickets", "core.crosscheck_before"]},
+  {"skill": "Patch by hand", "checks": ["core.manual_patch"]},
+  {"skill": "Patch by automation", "checks": ["core.patch_cycle"]},
+  {"skill": "Validate before and after patching", "checks": ["core.drill_gate", "core.crosscheck_after"]},
+  {"skill": "Patch the kernel, reboot, and fall back to the old kernel", "checks": ["kernel.patched", "kernel.fallback", "kernel.healthy"]},
+  {"skill": "Outstanding, superseded and remediated advisories across RHEL 8, 9 and 10", "checks": ["core.fleet", "core.superseded", "core.compliance"]},
+  {"skill": "Troubleshoot repositories", "checks": ["core.drill_repository", "core.drill_gpgkey"]},
+  {"skill": "Troubleshoot package dependencies", "checks": ["core.drill_dependency"]},
+  {"skill": "Troubleshoot patching failures", "checks": ["core.drill_exclude", "core.drill_rollback"]},
+  {"skill": "Reports and presentations", "checks": ["core.reports"]},
+  {"skill": "Satellite: content, lifecycle and registration", "checks": ["satellite.installed", "satellite.content", "satellite.registered"]},
+  {"skill": "Satellite: servers with waiting advisories, reports and compliance", "checks": ["satellite.errata", "satellite.report", "satellite.patched"]},
+  {"skill": "Satellite: repair a broken registration", "checks": ["satellite.registration_drill"]},
+  {"skill": "Automation Platform: project, inventory, credential, survey, schedule", "checks": ["aap.installed", "aap.configured"]},
+  {"skill": "Automation Platform: approval workflow that patches servers", "checks": ["aap.workflow"]}
+]

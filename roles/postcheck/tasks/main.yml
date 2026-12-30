@@ -1,0 +1,23 @@
+# The server must be at least as healthy as it was before.
+- name: Take a health snapshot
+  ansible.builtin.include_role:
+    name: health
+
+- name: Compare with the snapshot from before patching
+  ansible.builtin.assert:
+    that:
+      - health_now.app_status in [200, none]
+      - lost_services | length == 0
+      - new_failures | length == 0
+      - lost_ports | length == 0
+      - health_now.dependency_problems <= health_before.dependency_problems
+    fail_msg: >-
+      {{ inventory_hostname }} is worse than before patching. App: {{ health_now.app_status }},
+      services lost: {{ lost_services }}, new failures: {{ new_failures }}, ports lost: {{ lost_ports }}
+    success_msg: "Healthy: {{ health_now.services | length }} services running, application answers {{ health_now.app_status }}"
+  vars:
+    # Short-lived services come and go on their own, so they do not count as lost.
+    transient: '^(user@|user-runtime-dir@|getty|serial-getty|dnf-|NetworkManager-dispatcher|systemd-hostnamed|systemd-timedated|packagekit|polkit|systemd-localed)'
+    lost_services: "{{ health_before.services | difference(health_now.services) | reject('match', transient) | list }}"
+    new_failures: "{{ health_now.failed_units | difference(health_before.failed_units) }}"
+    lost_ports: "{{ health_before.ports | select('lt', 32768) | list | difference(health_now.ports) }}"

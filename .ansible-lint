@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 profile: production
 exclude_paths: [.work/, evidence/, .github/, aap/, inventory/]
 skip_list:

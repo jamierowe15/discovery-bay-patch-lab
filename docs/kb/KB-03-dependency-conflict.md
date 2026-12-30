@@ -13,3 +13,5 @@
 **Take care with** `--allowerasing`, because it may remove the blocking application, and `--nobest`, because it may quietly leave the old library in place.
 
 **Practised in:** drill `dependency` in [drills.sh](../../scripts/drills.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

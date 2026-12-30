@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # practice-repo.sh on|off SERVER   adds or removes the practice repository on one server
 set -euo pipefail
 work=${LAB_WORK:-$(cd "$(dirname "$0")/.." && pwd)/.work}

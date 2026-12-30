@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # One server of the practice fleet. BASE is an old image, so the server starts out of date on purpose.
 ARG BASE
 FROM ${BASE}

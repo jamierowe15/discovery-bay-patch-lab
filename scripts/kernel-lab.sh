@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Containers share the host's kernel, so kernel patching needs a real virtual machine.
 # Boots an older AlmaLinux 9 (built from the same source as RHEL 9), patches it, reboots into the new kernel,
 # falls back to the old kernel, and returns to the new one.

@@ -12,3 +12,5 @@
 Until something is installed, a superseded Critical advisory still means the server is exposed, so it still counts against compliance.
 
 **How it is decided:** [engine.py](../../patchlab/engine.py). **Check it with dnf:** `dnf updateinfo list --updates`
+
+<!-- SPDX-License-Identifier: MIT -->

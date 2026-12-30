@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Sets up the patching workflow through the controller API, runs it, approves it and checks the result."""
 import base64
 import json

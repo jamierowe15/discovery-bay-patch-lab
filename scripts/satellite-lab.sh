@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Foreman/Katello in a virtual machine, with one out-of-date server registered to it.
 set -euo pipefail
 cd "$(dirname "$0")/.."

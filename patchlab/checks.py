@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Results of every automatic check, and the checklist built from them."""
 import json
 from pathlib import Path

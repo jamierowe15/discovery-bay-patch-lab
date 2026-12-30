@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The business application on every server. Patching must never leave it unhealthy."""
 import json
 import os

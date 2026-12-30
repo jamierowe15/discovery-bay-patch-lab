@@ -18,3 +18,5 @@
 A cloned virtual machine often shares its identity with the original. Run `clean` and register the clone.
 
 **Practised in:** the last step of [satellite-lab.sh](../../scripts/satellite-lab.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

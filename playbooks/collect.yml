@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 - name: Collect advisories, packages and health
   hosts: "{{ target | default('all') }}"
   gather_facts: true

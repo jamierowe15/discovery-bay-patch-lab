@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Compare RPM versions the way rpm does (epoch, version, release)."""
 import re
 from functools import total_ordering

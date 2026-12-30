@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Copies what the server knows about itself to evidence/<stage>/<server>/ on the control node.
 - name: Make the evidence folder
   ansible.builtin.file:

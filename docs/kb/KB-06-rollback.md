@@ -7,3 +7,5 @@
 **It only works if the old packages are still in a repository.** For large updates, the snapshot taken before patching is the safer way back. For kernels, use [KB-05](KB-05-kernel-fallback.md).
 
 **Practised in:** drills `rollback` and `gate` in [drills.sh](../../scripts/drills.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

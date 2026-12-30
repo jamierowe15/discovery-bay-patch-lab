@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Runs inside the virtual machine. Product > repositories > content view > lifecycle > activation key.
 set -euo pipefail
 org=(--organization 'Discovery Bay')

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # patch_scope: security = advisories marked security only, full = everything.
 - name: "Patch and restart ({{ patch_scope | default('security') }})"
   block:

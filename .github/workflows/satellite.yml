@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Satellite track
 on:
   workflow_dispatch:

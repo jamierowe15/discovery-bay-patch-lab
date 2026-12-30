@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Builds and starts the six servers.
 #   FLEET_MODE=real      old AlmaLinux images, patched from AlmaLinux's own repositories (the default)
 #   FLEET_MODE=practice  any EL image already on this machine (BASE_8, BASE_9, BASE_10), practice repository only

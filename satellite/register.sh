@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Runs on the client server. Points it at the Satellite and registers it with the activation key.
 set -euo pipefail
 name=satellite.dbay.lab

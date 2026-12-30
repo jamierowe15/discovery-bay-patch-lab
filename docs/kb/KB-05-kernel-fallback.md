@@ -12,3 +12,5 @@ If the server does not start at all, pick the older kernel in the GRUB menu from
 The server is vulnerable again on the old kernel, so keep the ticket open and set a date.
 
 **Practised in:** [kernel-lab.sh](../../scripts/kernel-lab.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

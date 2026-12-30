@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Snapshot of server health as JSON. Runs on Python 3.6 (RHEL 8) and later."""
 import json
 import os

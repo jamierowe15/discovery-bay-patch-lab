@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Automation Platform track
 on:
   workflow_dispatch:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Command line: python -m patchlab COMMAND"""
 import argparse
 import json

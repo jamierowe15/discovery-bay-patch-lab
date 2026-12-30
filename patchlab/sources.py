@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Read what the servers gave us: installed packages and repository advisories."""
 import bz2
 import gzip

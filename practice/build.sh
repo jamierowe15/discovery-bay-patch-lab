@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Builds a small signed package repository with known faults. The troubleshooting drills use it, so every
 # drill has one right answer. The package names and advisory ids are invented.
 set -euo pipefail

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # AWX, the open-source project behind the Automation Platform controller, patching two servers over SSH.
 set -euo pipefail
 cd "$(dirname "$0")/.."

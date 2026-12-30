@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Compliance dashboard, workbook, presentation and summary from one before/after scan."""
 import csv
 import html

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Six servers, two environments, three major versions. Production is patched only after dev passes.
 all:
   vars:

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Helpers for virtual machines on the GitHub runner. Meant to be sourced.
 VM_DIR=${LAB_WORK:-$PWD/.work}/vm
 VM_KEY=$VM_DIR/key

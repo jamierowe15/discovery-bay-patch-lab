@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Finds an old AlmaLinux image. Meant to be sourced. AlmaLinux is built to match RHEL, and unlike Red Hat's free
 # container repositories, its repositories publish the security advisories that this lab is about.
 declare -A OLD_RELEASES=([8]='8.8 8.9 8.10' [9]='9.2 9.3 9.4' [10]='10.0 10.1')

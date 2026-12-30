@@ -39,3 +39,5 @@
 1. Scan again with `-e stage=after` and run `python -m patchlab report`.
 2. Compare with the first scan. No Critical or Important advisory should be waiting.
 3. Send the summary to the application owners and close the change.
+
+<!-- SPDX-License-Identifier: MIT -->

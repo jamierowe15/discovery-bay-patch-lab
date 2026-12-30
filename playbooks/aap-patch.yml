@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Last step of the Automation Platform workflow. Runs only after someone approves.
 - name: Patch the servers one at a time
   hosts: all

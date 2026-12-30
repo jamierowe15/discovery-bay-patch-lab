@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Dev first. Production only starts when every dev server passed, and goes one server at a time.
 - name: The change must be approved
   hosts: localhost

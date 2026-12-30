@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Sets health_now: a snapshot of services, ports, disk, packages and the application.
 - name: Take a health snapshot
   ansible.builtin.script:

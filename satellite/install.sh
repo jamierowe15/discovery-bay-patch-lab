@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Runs inside the virtual machine. Installs Foreman with Katello, the open-source projects behind Red Hat Satellite.
 set -euo pipefail
 password=${1:?admin password}

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
 <updates>
   <update from="practice@dbay.lab" status="final" type="security" version="1">
     <id>DBSA-2026:0001</id>

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # The whole patching cycle, start to finish. Everything it proves lands in evidence/.
 set -euo pipefail
 cd "$(dirname "$0")/.."

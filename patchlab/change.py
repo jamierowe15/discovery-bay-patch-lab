@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Change records: a local file that always works, mirrored to a GitHub issue and to ServiceNow when available."""
 import base64
 import json

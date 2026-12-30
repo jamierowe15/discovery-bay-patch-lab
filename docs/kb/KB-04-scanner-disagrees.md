@@ -12,3 +12,5 @@
 | The scan is older than the patching | Compare the times | Scan again |
 
 **Practised in:** drill `exclude` in [drills.sh](../../scripts/drills.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

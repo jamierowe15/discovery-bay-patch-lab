@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Version ordering as rpm does it: numbers beat letters, ~ sorts first, ^ sorts after the bare version.
 function comparePart(a, b) {
   if (a === b) return 0;

@@ -13,3 +13,5 @@
 **Never** set `gpgcheck=0`. The check is what stops a tampered package from being installed.
 
 **Practised in:** drill `gpgkey` in [drills.sh](../../scripts/drills.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

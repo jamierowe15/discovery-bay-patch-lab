@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 - name: Patch a virtual machine and reboot it into the new kernel
   hosts: all
   gather_facts: true

@@ -10,3 +10,5 @@
 | Application unhealthy after patching | [KB-06: Roll back an update](KB-06-rollback.md) |
 | `Unit has been deleted` or repositories missing on a registered server | [KB-07: Registration is stale](KB-07-registration.md) |
 | Is this advisory already covered by a newer one? | [KB-08: Superseded advisories](KB-08-superseded.md) |
+
+<!-- SPDX-License-Identifier: MIT -->

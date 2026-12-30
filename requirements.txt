@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 ansible==9.13.0
 openpyxl==3.1.5
 python-pptx==1.0.2

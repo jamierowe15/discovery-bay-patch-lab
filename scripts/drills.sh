@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Six faults that stop real patching. Each drill breaks a server, proves the symptom, fixes it, proves the fix.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1

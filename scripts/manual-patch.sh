@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Fixes one advisory by hand, the way you would for a single urgent ticket. Everything typed is kept.
 set -euo pipefail
 cd "$(dirname "$0")/.."

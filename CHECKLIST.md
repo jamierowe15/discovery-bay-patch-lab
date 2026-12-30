@@ -28,3 +28,5 @@ Every line is tested on each run. The run page of the workflow shows the result 
 - **RHEL itself.** The servers run AlmaLinux 8, 9 and 10, which are built to match RHEL. Red Hat's free container repositories carry updates but no advisories, so there would be nothing to analyse. AlmaLinux publishes its own advisories, named ALSA instead of RHSA, and each ticket looks up the matching Red Hat advisory.
 - **Physical or production servers.** The fleet runs in containers. The kernel work uses a virtual machine.
 - **Working with real application owners.** The approval steps are automated here.
+
+<!-- SPDX-License-Identifier: MIT -->

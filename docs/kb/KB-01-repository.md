@@ -11,3 +11,5 @@
 **Fix:** correct `baseurl` in `/etc/yum.repos.d/`, then `dnf clean all && dnf makecache`. On a server managed by Satellite, do not edit `redhat.repo`. It is rewritten from the subscription, so fix the content view or the registration instead.
 
 **Practised in:** drill `repository` in [drills.sh](../../scripts/drills.sh)
+
+<!-- SPDX-License-Identifier: MIT -->

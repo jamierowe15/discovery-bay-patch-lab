@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const KB = 'https://github.com/jamierowe15/discovery-bay-patch-lab/blob/main/docs/kb/';
 const $ = (id) => document.getElementById(id);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];

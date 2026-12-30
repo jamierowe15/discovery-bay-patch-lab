@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Decide, for each server and advisory: outstanding, superseded, remediated or unavailable.
 
 Unavailable means the advisory applies, but no enabled repository offers the fixed build. Patching cannot

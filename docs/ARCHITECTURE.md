@@ -48,3 +48,5 @@ flowchart TB
 - **Containers for the fleet, a virtual machine for the kernel.** Containers start in seconds but share the host's kernel, so only a virtual machine can show a reboot.
 - **A practice repository for the drills.** Real repositories change every day. Packages with known faults give each drill one right answer.
 - **An own analysis next to dnf's.** dnf lists what is waiting, but not what is superseded. Comparing both catches mistakes in either.
+
+<!-- SPDX-License-Identifier: MIT -->

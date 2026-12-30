@@ -63,6 +63,11 @@ def cmd_change_move(args):
     print(f"{record['number']} is now {record['state']}")
 
 
+def cmd_change_abandon(args):
+    record = change.abandon(args.file)
+    print(f"{record['number']} is {record['state']}")
+
+
 def cmd_change_check(args):
     record = change.load(args.file)
     states = list(dict.fromkeys(entry["state"] for entry in record["log"]))
@@ -142,6 +147,7 @@ def main():
     add("crosscheck", cmd_crosscheck, "stage")
     add("change-open", cmd_change_open, "file")
     add("change-move", cmd_change_move, "file", "state", "note")
+    add("change-abandon", cmd_change_abandon, "file")
     add("change-check", cmd_change_check, "file")
     add("pick", cmd_pick, "host")
     add("newer", cmd_newer, "installed", "wanted")

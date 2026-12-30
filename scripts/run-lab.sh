@@ -12,7 +12,7 @@ rm -rf "$EVIDENCE"; mkdir -p "$EVIDENCE"
 step 'Start six out-of-date servers'
 scripts/fleet-up.sh
 cp "${LAB_WORK:-.work}/images.txt" "$EVIDENCE/"
-lab check core.fleet pass "Six servers running: $(awk '{print "RHEL " $1 " from " $2}' "$EVIDENCE/images.txt" | paste -sd, | sed 's/,/, /g')"
+lab check core.fleet pass "Six servers running: $(awk '{print "version " $1 " from " $2}' "$EVIDENCE/images.txt" | paste -sd, | sed 's/,/, /g')"
 
 step 'Scan: which advisories is each server missing?'
 play playbooks/collect.yml -e stage=before
@@ -27,7 +27,7 @@ lab change-move "$change" Scheduled 'Window agreed with the application owner'
 lab change-move "$change" Implement 'Window open, work started'
 
 step 'Fix one urgent advisory by hand'
-scripts/manual-patch.sh dbay-dev-rhel9
+scripts/manual-patch.sh dbay-dev-el9
 
 step 'Patch the fleet: dev, then production one server at a time'
 if play playbooks/patch-cycle.yml -e "change_file=$change" 2>&1 | tee "$EVIDENCE/patch-cycle.log"; then

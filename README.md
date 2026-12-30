@@ -1,4 +1,4 @@
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml"><img src="docs/img/banner.svg" alt="Discovery Bay Patch Lab. Find it, patch it, prove it." width="100%"></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/"><img src="docs/img/banner.svg" alt="Discovery Bay Patch Lab. Find it, patch it, prove it." width="100%"></a>
 
 <p align="center">
 <a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml/badge.svg" alt="Patching lab status"></a>
@@ -7,9 +7,13 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b6b2f" alt="MIT license"></a>
 </p>
 
-Six out-of-date servers on RHEL 8, 9 and 10. This lab scans them for missing Red Hat security advisories, raises a change, patches them with Ansible, checks that nothing broke, and reports the result. It runs entirely on GitHub.
+Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL. This lab scans them for missing security advisories, raises a change, patches them with Ansible, checks that nothing broke, and reports the result. It runs entirely on GitHub.
 
-**[Open the latest dashboard](https://jamierowe15.github.io/discovery-bay-patch-lab/)** · [Download the slides](https://jamierowe15.github.io/discovery-bay-patch-lab/patching-review.pptx) · [Download the workbook](https://jamierowe15.github.io/discovery-bay-patch-lab/compliance.xlsx) · [See the change requests](https://github.com/jamierowe15/discovery-bay-patch-lab/issues?q=is%3Aissue)
+<p align="center">
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/"><img src="docs/img/play.svg" height="52" alt="Play the patching challenge"></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#results"><img src="docs/img/dashboard.svg" height="52" alt="Open the dashboard"></a>
+<a href="CHECKLIST.md"><img src="docs/img/checklist.svg" height="52" alt="See the checklist"></a>
+</p>
 
 <p align="center">
 <a href="patchlab/engine.py"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
@@ -19,8 +23,16 @@ Six out-of-date servers on RHEL 8, 9 and 10. This lab scans them for missing Red
 <a href="scripts/kernel-lab.sh"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
 <a href="scripts/satellite-lab.sh"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
 <a href="aap/configure.py"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#results"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
 </p>
+
+## Watch a drill
+
+<a href="scripts/drills.sh"><img src="docs/img/terminal.svg" width="100%" alt="Terminal: a dependency conflict is found, traced to a vendor agent, and fixed"></a>
+
+A vendor agent refuses to let a vulnerable library go. This is a shortened transcript. [Read how it is solved](docs/kb/KB-03-dependency-conflict.md).
+
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
 
 ## How a patching cycle runs
 
@@ -39,7 +51,43 @@ flowchart LR
   H --> I[Report and close]
 ```
 
-The servers start from old Red Hat images and are patched from Red Hat's public repositories, so the advisories and CVEs are real.
+The servers start from old AlmaLinux images and are patched from its public repositories, so the advisories and CVEs are real. Each ticket also looks up the matching Red Hat advisory (RHSA).
+
+[See how all the parts fit together](docs/ARCHITECTURE.md).
+
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
+
+## Could you solve these?
+
+<details>
+<summary><b>dnf says "Nothing to do", but the scanner still shows a Critical advisory. Why?</b></summary>
+<br>
+
+Often a forgotten `exclude` line. It hides the update from dnf, but not from the scanner. `dnf --disableexcludes=all check-update` shows it. [Five more causes](docs/kb/KB-04-scanner-disagrees.md)
+</details>
+
+<details>
+<summary><b>The kernel was patched last night. Is the server safe?</b></summary>
+<br>
+
+Only if it was rebooted. Compare `uname -r` with `rpm -q kernel-core`. [What if it then misbehaves?](docs/kb/KB-05-kernel-fallback.md)
+</details>
+
+<details>
+<summary><b>The scanner wants openssl 3.0.8. The server has 3.0.7, fully patched. Who is right?</b></summary>
+<br>
+
+Probably the server. Red Hat puts fixes into the version it already ships, so the release number changes and the version does not. Check with `rpm -q --changelog openssl-libs | grep CVE`. [More](docs/kb/KB-04-scanner-disagrees.md)
+</details>
+
+<details>
+<summary><b>Which is newer: 1.0~rc1 or 1.0? And 1.9 or 1.10?</b></summary>
+<br>
+
+`1.0` and `1.10`. A tilde marks a pre-release, and numbers are compared as numbers. [Play the version duel](https://jamierowe15.github.io/discovery-bay-patch-lab/#duel)
+</details>
+
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
 
 ## What is in it
 
@@ -51,6 +99,7 @@ The servers start from old Red Hat images and are patched from Red Hat's public 
 | **Kernel** | A virtual machine is patched, rebooted into the new kernel, sent back to the old one, and returned |
 | **Satellite track** | Foreman with Katello: content views, lifecycle, activation key, advisories per server, a registration repair |
 | **Automation Platform track** | AWX: inventory, credentials, survey, schedule, and a workflow that waits for approval before it patches |
+| **Website** | A playable patching cycle, a ticket desk and a version duel |
 | **Reports** | Web dashboard, Excel workbook and PowerPoint review, all built from the scan |
 
 The [checklist](CHECKLIST.md) lists every skill, how it is tested, and what this lab does not show.
@@ -79,8 +128,13 @@ scripts/fleet-down.sh   # removes the servers
 | [`scripts`](scripts) | One script for each part of the lab |
 | [`practice`](practice) | A small signed package repository with faults built in |
 | [`satellite`](satellite) and [`aap`](aap) | Setup for the two platform tracks |
-| [`docs`](docs/SOP-monthly-patching.md) | Procedure and [knowledge base](docs/kb/README.md) |
+| [`docs`](docs/ARCHITECTURE.md) | Architecture, [procedure](docs/SOP-monthly-patching.md) and [knowledge base](docs/kb/README.md) |
+| [`site`](site) | The website |
+
+## Contribute
+
+Met a patching fault that is not here? [Suggest a drill](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Use it, change it, learn from it.

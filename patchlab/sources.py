@@ -2,6 +2,7 @@
 import bz2
 import gzip
 import lzma
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -35,6 +36,7 @@ class Advisory:
     issued: datetime
     description: str = ""
     cves: list = field(default_factory=list)
+    red_hat: list = field(default_factory=list)  # the Red Hat advisories this one is based on
     packages: list = field(default_factory=list)
 
     @property
@@ -126,6 +128,8 @@ def read_advisories(folder):
                 cve = ref.get("id") or ""
                 if ref.get("type") == "cve" and cve and cve not in advisory.cves:
                     advisory.cves.append(cve)
+                if re.fullmatch(r"RH[SBE]A-\d{4}:\d+", cve) and cve != advisory_id and cve not in advisory.red_hat:
+                    advisory.red_hat.append(cve)
             for collection in node.iter("collection"):
                 module = collection.find("module")
                 stream = f"{module.get('name')}:{module.get('stream')}" if module is not None else ""

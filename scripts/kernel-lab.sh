@@ -19,14 +19,14 @@ for release in 9.4 9.5 9.6 9.7; do
 done
 [[ -n $image ]] || { echo 'No older image could be downloaded'; exit 1; }
 echo "Starting from $(basename "$image")"
-vm_start dbay-vm-rhel9 "$image" 3072 2 20G $port
+vm_start dbay-vm-el9 "$image" 3072 2 20G $port
 vm_wait $port
 vm_ssh $port cloud-init status --wait >/dev/null || true
 
 cat > "$VM_DIR/inventory.yml" <<INVENTORY
 all:
   hosts:
-    dbay-vm-rhel9:
+    dbay-vm-el9:
       ansible_host: 127.0.0.1
       ansible_port: $port
       ansible_user: almalinux

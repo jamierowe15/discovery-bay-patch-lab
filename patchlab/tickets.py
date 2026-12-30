@@ -1,5 +1,6 @@
 """Vulnerability tickets: what is wrong, how it was investigated, how it ended."""
 import json
+import re
 import urllib.error
 import urllib.request
 
@@ -8,8 +9,8 @@ from .engine import SEVERITY_ORDER
 API = "https://access.redhat.com/hydra/rest/securitydata/cve/{}.json"
 
 
-def red_hat_says(cve):
-    """CVSS score and state from the Red Hat Security Data API. Empty when it cannot be reached."""
+def red_hat_says(cve, major=""):
+    """CVSS score, and the RHSA that fixes it, from the Red Hat Security Data API. Empty when it cannot be reached."""
     if not cve.startswith("CVE-2"):
         return {}
     try:
@@ -18,7 +19,10 @@ def red_hat_says(cve):
     except (urllib.error.URLError, ValueError, OSError):
         return {}
     score = data.get("cvss3") or data.get("cvss4") or {}
-    return {"score": score.get("cvss3_base_score") or score.get("cvss4_base_score"),
+    product = f"Red Hat Enterprise Linux {major}"
+    fixes = {r["advisory"]: r.get("package") or "" for r in data.get("affected_release") or []
+             if r.get("product_name") == product and r.get("advisory")}
+    return {"fixes": fixes, "score": score.get("cvss3_base_score") or score.get("cvss4_base_score"),
             "vector": score.get("cvss3_scoring_vector") or score.get("cvss4_scoring_vector"),
             "severity": data.get("threat_severity"),
             "summary": ((data.get("bugzilla") or {}).get("description") or "").strip()}
@@ -54,12 +58,16 @@ def write(folder, before, after, change_number):
             built = str(current.packages[0][0].evr) if current else "package removed"
             rows.append(f"| {finding.host} | {new.name} | {old.evr} | {new.evr} | {built} | {'fixed' if done else 'open'} |")
         state = "Resolved" if fixed else "Open"
-        cves = []
+        cves, red_hat = [], dict.fromkeys(advisory.red_hat, "")
+        release = re.search(r"\.(?:module_)?el(\d+)", group[0].packages[0][1].evr.release)
+        major = release.group(1) if release else ""
         for cve in advisory.cves[:5]:
-            info = red_hat_says(cve)
+            info = red_hat_says(cve, major)
             score = f", CVSS {info['score']}" if info.get("score") else ""
             summary = f": {info['summary']}" if info.get("summary") else ""
-            cves.append(f"- {cve}{score}{summary}")
+            cves.append(f"- [{cve}](https://access.redhat.com/security/cve/{cve}){score}{summary}")
+            for rhsa, package in list(info.get("fixes", {}).items())[:3]:
+                red_hat[rhsa] = package
         if len(advisory.cves) > 5:
             cves.append(f"- and {len(advisory.cves) - 5} more, listed in the advisory")
         reason = (f"Superseded. {group[0].superseded_by} updates the same packages to a newer build, so installing "
@@ -67,11 +75,14 @@ def write(folder, before, after, change_number):
                   if superseded else
                   "Confirmed. The installed build is older than the fixed build. Red Hat puts fixes into the version "
                   "it already ships, so the release number after the dash is what counts, not the upstream version.")
+        matching = "\n".join(f"- [{r}](https://access.redhat.com/errata/{r})" + (f", fixed in {p}" if p else "")
+                             for r, p in red_hat.items()) or "- none found"
         source = f"[{advisory.id}]({advisory.url})" if advisory.url else advisory.id
         (folder / f"{ticket}.md").write_text(
             f"# {ticket}: {advisory.title}\n\n**State:** {state}  \n**Severity:** {advisory.severity}  \n"
             f"**Advisory:** {source}, issued {advisory.issued:%Y-%m-%d}  \n**Change:** {change_number}\n\n"
             f"## CVEs\n" + ("\n".join(cves) or "- none listed") +
+            f"\n\n## What Red Hat published for RHEL {major}\n{matching}"
             f"\n\n## Investigation\n{reason}\n\n## Servers\n"
             "| Server | Package | Installed before | Fixed in | Installed now | Result |\n"
             "| --- | --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n", encoding="utf-8")

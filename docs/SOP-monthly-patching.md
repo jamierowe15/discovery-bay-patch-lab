@@ -1,6 +1,6 @@
 # SOP: monthly Linux patching
 
-**For:** the person doing the patching. **Covers:** RHEL 8, 9 and 10. **Time:** about two hours for six servers.
+**For:** the person doing the patching. **Covers:** RHEL and AlmaLinux 8, 9 and 10. **Time:** about two hours for six servers.
 
 ## Before the window
 

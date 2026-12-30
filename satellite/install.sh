@@ -12,7 +12,7 @@ dnf -y -q install "https://yum.theforeman.org/releases/$foreman/el9/x86_64/forem
   https://yum.voxpupuli.org/openvox8-release-el-9.noarch.rpm
 dnf -y -q upgrade
 dnf -y -q install foreman-installer-katello
-foreman-installer --scenario katello --tuning development --disable-system-checks \
+foreman-installer --scenario katello --tuning development \
   --foreman-initial-admin-username admin --foreman-initial-admin-password "$password" \
   --foreman-initial-organization 'Discovery Bay' --foreman-initial-location Jamaica
 hammer ping

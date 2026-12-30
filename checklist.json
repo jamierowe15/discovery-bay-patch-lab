@@ -5,7 +5,7 @@
   {"skill": "Patch by automation", "checks": ["core.patch_cycle"]},
   {"skill": "Validate before and after patching", "checks": ["core.drill_gate", "core.crosscheck_after"]},
   {"skill": "Patch the kernel, reboot, and fall back to the old kernel", "checks": ["kernel.patched", "kernel.fallback", "kernel.healthy"]},
-  {"skill": "Outstanding, superseded and remediated advisories across RHEL 8, 9 and 10", "checks": ["core.fleet", "core.superseded", "core.compliance"]},
+  {"skill": "Outstanding, superseded and remediated advisories across versions 8, 9 and 10", "checks": ["core.fleet", "core.superseded", "core.compliance"]},
   {"skill": "Troubleshoot repositories", "checks": ["core.drill_repository", "core.drill_gpgkey"]},
   {"skill": "Troubleshoot package dependencies", "checks": ["core.drill_dependency"]},
   {"skill": "Troubleshoot patching failures", "checks": ["core.drill_exclude", "core.drill_rollback"]},

@@ -1,0 +1,49 @@
+name: Website
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/site-results.py', '.github/workflows/site.yml']
+  workflow_run:
+    workflows: [Patching lab]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  publish:
+    name: Publish
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the results of the latest run, if there are any
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=evidence-core&per_page=10" \
+            --jq '.artifacts[] | select(.expired | not) | .workflow_run.id')
+          for run in $runs; do # newest first, until one got as far as its reports
+            rm -rf evidence
+            gh run download "$run" --name evidence-core --dir evidence || continue
+            [[ -f evidence/reports/dashboard.html ]] && break
+          done
+          if [[ -f evidence/reports/dashboard.html ]]; then
+            cp evidence/reports/{dashboard.html,patching-review.pptx,compliance.xlsx} site/
+            python3 scripts/site-results.py evidence/reports site/results.json
+          else
+            echo 'No results yet. The website goes out without them.'
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: site}
+      - id: deploy
+        uses: actions/deploy-pages@v5

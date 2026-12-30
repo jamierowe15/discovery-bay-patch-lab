@@ -3,10 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 evidence=${EVIDENCE:-evidence}
-host=${1:-dbay-dev-rhel9}
+host=${1:-dbay-dev-el9}
 mkdir -p "$evidence/manual"
 log="$evidence/manual/$host.txt"
-read -r advisory package wanted cve <<< "$(python3 -m patchlab --evidence "$evidence" pick "$host")"
+choice=$(python3 -m patchlab --evidence "$evidence" pick "$host")
+read -r advisory package wanted cve <<< "$choice"
 : > "$log"
 type_it() { printf '\n[root@%s ~]# %s\n' "$host" "$1" | tee -a "$log"; docker exec "$host" bash -c "$1" 2>&1 | tail -"${2:-25}" | tee -a "$log" || true; }
 

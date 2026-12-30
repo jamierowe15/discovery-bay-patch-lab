@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Foreman/Katello in a virtual machine, with one out-of-date RHEL 9 server registered to it.
+# Foreman/Katello in a virtual machine, with one out-of-date server registered to it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/images.sh
 export EVIDENCE=${EVIDENCE:-$PWD/evidence}/satellite
 mkdir -p "$EVIDENCE"
 source scripts/vm.sh
 lab() { python3 -m patchlab --evidence "$EVIDENCE" check "$@"; }
 step() { printf '\n\033[1;36m=== %s ===\033[0m\n' "$1"; }
-port=2223 client=dbay-sat-rhel9
+port=2223 client=dbay-sat-el9
 sat() { vm_ssh $port sudo "$@"; }
 hammer() { printf -v line '%q ' hammer "$@"; vm_ssh $port "sudo $line"; }
 on() { docker exec "$client" bash -c "$1"; }
@@ -29,21 +30,21 @@ step 'Install Foreman with Katello (about 20 minutes)'
 password=$(openssl rand -hex 12); echo "::add-mask::$password"
 if sat bash -s -- "$password" < satellite/install.sh 2>&1 | tee "$EVIDENCE/install.log" | tail -60; then result=pass; else result=fail; fi
 sed -i "s/$password/********/g" "$EVIDENCE/install.log"
-lab satellite.installed $result "Foreman $(sat rpm -q --qf '%{VERSION}' foreman) with Katello $(sat rpm -q --qf '%{VERSION}' katello), all services answer"
+if [[ $result == pass ]]; then
+  detail="Foreman $(sat rpm -q --qf '%{VERSION}' foreman) with Katello $(sat rpm -q --qf '%{VERSION}' katello), all services answer"
+else detail='The installer stopped. See install.log'; fi
+lab satellite.installed $result "$detail"
 [[ $result == pass ]]
 
 step 'Content'
 if sat bash -s < satellite/content.sh 2>&1 | tee "$EVIDENCE/content.log"; then result=pass; else result=fail; fi
-lab satellite.content $result 'Two RHEL 9 repositories synced, published as content view version 1.0 and promoted to Dev'
+lab satellite.content $result 'BaseOS and AppStream synced, published as content view version 1.0 and promoted to Dev'
 [[ $result == pass ]]
 
 step 'Register an out-of-date server'
 docker network inspect dbay >/dev/null 2>&1 || docker network create --subnet 172.30.0.0/24 --gateway 172.30.0.1 dbay >/dev/null
-base=
-for tag in 9.2 9.3 9.4 latest; do
-  if docker pull -q registry.access.redhat.com/ubi9/ubi-init:$tag >/dev/null 2>&1; then base=registry.access.redhat.com/ubi9/ubi-init:$tag; break; fi
-done
-docker build -q -f fleet/Containerfile --build-arg "BASE=$base" -t dbay-el9 fleet >/dev/null
+base=$(old_image 9)
+build_server 9 "$base" "$(key_address 9)"
 docker rm -f $client >/dev/null 2>&1 || true
 docker run -d --name $client --hostname $client.dbay.lab --network dbay --add-host satellite.dbay.lab:172.30.0.1 \
   --privileged --cgroupns=private --tmpfs /run --tmpfs /tmp -e container=docker -e SMDEV_CONTAINER_OFF=1 dbay-el9 >/dev/null
@@ -51,7 +52,7 @@ sleep 5
 org=$(hammer --output json organization info --name 'Discovery Bay' | jq -r .Label)
 register() { docker exec -i "$client" bash -s -- "$org" < satellite/register.sh; }
 if register 2>&1 | tee "$EVIDENCE/register.log"; then result=pass; else result=fail; fi
-lab satellite.registered $result "$client registered with activation key rhel9-dev"
+lab satellite.registered $result "$client registered with activation key el9-dev"
 [[ $result == pass ]]
 host=$client.dbay.lab
 
@@ -91,7 +92,7 @@ step 'Drill: the server was deleted in Satellite but still thinks it is register
   echo '$ subscription-manager refresh && subscription-manager identity'
   if on 'subscription-manager refresh && subscription-manager identity' 2>&1; then broken=no; else broken=yes; fi
   echo '$ subscription-manager clean, then register again'
-  on 'subscription-manager clean; mv /root/ubi.repo /etc/yum.repos.d/ 2>/dev/null; true' 2>&1
+  on 'subscription-manager clean' 2>&1
   if register 2>&1; then repaired=yes; else repaired=no; fi
 } > "$EVIDENCE/registration-drill.txt" 2>&1
 cat "$EVIDENCE/registration-drill.txt"

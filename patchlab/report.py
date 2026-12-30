@@ -19,7 +19,7 @@ from .engine import SLA_DAYS, host_summary
 BEFORE, AFTER = "F47230", "257DE0"
 INK, MUTED = "191919", "666666"
 COLUMNS = ["Server", "Advisory", "Type", "Severity", "Status", "Superseded by", "Issued", "Age (days)", "Overdue",
-           "CVEs", "Package", "Installed", "Fixed in"]
+           "CVEs", "Red Hat advisory", "Package", "Installed", "Fixed in"]
 
 
 def _rows(found):
@@ -27,7 +27,7 @@ def _rows(found):
         for f in findings:
             installed, fixed = f.packages[0]
             yield [host, f.advisory.id, f.advisory.kind, f.advisory.severity, f.status, f.superseded_by,
-                   f"{f.advisory.issued:%Y-%m-%d}", f.age, "yes" if f.overdue else "", " ".join(f.advisory.cves),
+                   f"{f.advisory.issued:%Y-%m-%d}", f.age, "yes" if f.overdue else "", " ".join(f.advisory.cves), " ".join(f.advisory.red_hat),
                    fixed.name, str(installed.evr), str(fixed.evr)]
 
 
@@ -279,5 +279,5 @@ def _slides(path, d):
         f"Close the {left} advisories still waiting." if left else "Keep the count at zero with a monthly patching cycle.",
         "Patch Critical advisories within 15 days and Important within 30, and report the misses.",
         "Move more servers from manual patching to automated jobs.",
-        "Review the oldest RHEL release for an upgrade plan before its support ends."], 22)
+        "Review the oldest release for an upgrade plan before its support ends."], 22)
     deck.save(path)

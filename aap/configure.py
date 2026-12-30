@@ -66,7 +66,7 @@ def configure():
     if status != "successful":
         raise SystemExit(f"Project sync ended as {status}")
 
-    inventory = create("inventories", name="RHEL servers", organization=org)
+    inventory = create("inventories", name="Linux servers", organization=org)
     for item in os.environ["HOSTS"].split():
         name, address = item.split("=")
         create("hosts", name=name, inventory=inventory, variables=json.dumps(

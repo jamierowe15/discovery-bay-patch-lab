@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 413" role="img" aria-label="A dependency conflict is found, traced to a vendor agent, and fixed by updating both packages together">
+<style>.l{animation:in .25s backwards}@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){.l{animation:none}}</style>
+<rect width="920" height="413" rx="14" fill="#071726"/><path d="M0 46V14Q0 0 14 0H906Q920 0 920 14V46Z" fill="#123650"/>
+<circle cx="26" cy="23" r="6" fill="#ff6b5e"/><circle cx="48" cy="23" r="6" fill="#f3b562"/><circle cx="70" cy="23" r="6" fill="#5be08a"/>
+<text x="460" y="29" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#c9e8e4">root@dbay-dev-el10</text>
+<g font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" font-size="17">
+<text class="l" style="animation-delay:0.4s" x="32" y="86" fill="#ffffff" xml:space="preserve"><tspan fill="#f3b562"># </tspan>dnf upgrade harbour-tls-1.0-3</text>
+<text class="l" style="animation-delay:1.5s" x="32" y="115" fill="#ff9d94" xml:space="preserve">Error:</text>
+<text class="l" style="animation-delay:1.9s" x="32" y="144" fill="#ff9d94" xml:space="preserve"> Problem: problem with installed package harbour-agent-2.0-1.noarch</text>
+<text class="l" style="animation-delay:2.2s" x="32" y="173" fill="#ff9d94" xml:space="preserve">  - package harbour-agent-2.0-1 requires harbour-tls = 1.0-1,</text>
+<text class="l" style="animation-delay:2.6s" x="32" y="202" fill="#ff9d94" xml:space="preserve">    but none of the providers can be installed</text>
+<text class="l" style="animation-delay:2.9s" x="32" y="231" fill="#ffffff" xml:space="preserve"><tspan fill="#f3b562"># </tspan>rpm -q --whatrequires harbour-tls</text>
+<text class="l" style="animation-delay:4.0s" x="32" y="260" fill="#c9e8e4" xml:space="preserve">harbour-agent-2.0-1.noarch</text>
+<text class="l" style="animation-delay:4.3s" x="32" y="289" fill="#ffffff" xml:space="preserve"><tspan fill="#f3b562"># </tspan>dnf --enablerepo=practice-vendor upgrade harbour-agent harbour-tls</text>
+<text class="l" style="animation-delay:5.4s" x="32" y="318" fill="#c9e8e4" xml:space="preserve">Upgraded:</text>
+<text class="l" style="animation-delay:5.8s" x="32" y="347" fill="#c9e8e4" xml:space="preserve">  harbour-agent-2.1-1.noarch    harbour-tls-1.0-3.noarch</text>
+<text class="l" style="animation-delay:6.1s" x="32" y="376" fill="#5be08a" xml:space="preserve"><tspan>✓ </tspan>Conflict found, understood and fixed</text>
+</g></svg>

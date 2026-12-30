@@ -82,13 +82,14 @@ def test_newest_kernel_wins(tmp_path):
 def test_updateinfo_parsing(tmp_path):
     (tmp_path / "x-updateinfo.xml").write_text("""<updates><update type="security">
       <id>RHSA-2026:1</id><title>openssl</title><severity>important</severity><issued date="2026-02-03 04:05:06"/>
-      <references><reference type="cve" id="CVE-2026-1"/><reference type="bugzilla" id="5"/></references>
+      <references><reference type="cve" id="CVE-2026-1"/><reference type="bugzilla" id="5"/><reference type="rhsa" id="RHSA-2026:7"/></references>
       <pkglist><collection><module name="m" stream="1"/>
       <package name="a" epoch="1" version="2" release="3" arch="x86_64"/>
       <package name="a" epoch="1" version="2" release="3" arch="src"/></collection></pkglist></update></updates>""")
     a = read_advisories(tmp_path)["RHSA-2026:1"]
     assert (a.severity, a.cves, a.issued.year) == ("Important", ["CVE-2026-1"], 2026)
     assert [str(p) for p in a.packages] == ["a-1:2-3.x86_64"]
+    assert a.red_hat == ["RHSA-2026:7"]
     assert a.packages[0].stream == "m:1"
     assert a.url == "https://access.redhat.com/errata/RHSA-2026:1"
 

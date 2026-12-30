@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Knowledge base
+    url: https://github.com/jamierowe15/discovery-bay-patch-lab/blob/main/docs/kb/README.md
+    about: Eight common patching faults and how to fix them

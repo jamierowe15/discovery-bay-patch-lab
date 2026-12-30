@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# AWX, the open-source project behind the Automation Platform controller, patching two RHEL 9 servers over SSH.
+# AWX, the open-source project behind the Automation Platform controller, patching two servers over SSH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/images.sh
 export EVIDENCE=${EVIDENCE:-$PWD/evidence}/aap
 work=${LAB_WORK:-$PWD/.work}
 mkdir -p "$EVIDENCE" "$work"
@@ -24,7 +25,8 @@ export AWX_URL
 ready=no
 for i in $(seq 120); do
   # The page answers before the database is ready, so ask for something that needs a login.
-  if curl -sf -u "admin:$AWX_PASSWORD" "$AWX_URL/api/v2/me/" >/dev/null 2>&1; then ready=yes; break; fi
+  # It must be JSON too: during setup AWX sends a "please wait" web page with status 200 to every address.
+  if curl -sf -u "admin:$AWX_PASSWORD" "$AWX_URL/api/v2/me/" 2>/dev/null | jq -e '.count == 1' >/dev/null 2>&1; then ready=yes; break; fi
   ((i % 12)) || kubectl -n awx get pods
   sleep 10
 done
@@ -36,11 +38,8 @@ lab aap.installed "$([[ $ready == yes ]] && echo pass || echo fail)" "AWX $(curl
 [[ $ready == yes ]]
 
 step 'Two out-of-date servers with SSH'
-base=
-for tag in 9.2 9.3 9.4 latest; do
-  if docker pull -q registry.access.redhat.com/ubi9/ubi-init:$tag >/dev/null 2>&1; then base=registry.access.redhat.com/ubi9/ubi-init:$tag; break; fi
-done
-docker build -q -f fleet/Containerfile --build-arg "BASE=$base" -t dbay-el9 fleet >/dev/null
+base=$(old_image 9)
+build_server 9 "$base" "$(key_address 9)"
 [[ -f $work/aap-key ]] || ssh-keygen -q -t ed25519 -N '' -f "$work/aap-key"
 HOSTS=
 for host in dbay-aap-web01 dbay-aap-web02; do

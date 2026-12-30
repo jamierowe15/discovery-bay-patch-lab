@@ -2,6 +2,7 @@ name: Patching lab
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'site/**', '.github/ISSUE_TEMPLATE/**', '.github/workflows/site.yml']
   workflow_dispatch:
   schedule:
     - cron: '20 7 15 * *' # once a month, like a real patching cycle
@@ -28,7 +29,7 @@ jobs:
       - run: shellcheck -x -S warning scripts/*.sh practice/*.sh satellite/*.sh
 
   fleet:
-    name: Six RHEL servers, one patching cycle
+    name: Six servers, one patching cycle
     needs: tests
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -51,6 +52,11 @@ jobs:
           SNOW_USER: ${{ secrets.SNOW_USER }}
           SNOW_PASSWORD: ${{ secrets.SNOW_PASSWORD }}
         run: scripts/run-lab.sh
+      - name: Close the change if the run stopped early
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '[[ ! -f evidence/change.json ]] || python -m patchlab change-abandon evidence/change.json'
       - name: Show the result
         if: always()
         run: cat evidence/reports/summary.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -92,28 +98,3 @@ jobs:
           python -m patchlab checklist core,kernel || status=$?
           cat evidence/CHECKLIST-RESULTS.md >> "$GITHUB_STEP_SUMMARY"
           exit $status
-
-  dashboard:
-    name: Publish the dashboard
-    needs: fleet
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/download-artifact@v8
-        with: {name: evidence-core, path: evidence}
-      - run: |
-          mkdir site
-          cp evidence/reports/dashboard.html site/index.html
-          cp evidence/reports/{patching-review.pptx,compliance.xlsx} site/
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with: {path: site}
-      - id: deploy
-        uses: actions/deploy-pages@v5

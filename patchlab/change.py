@@ -65,6 +65,21 @@ def advance(path, target, message):
     return record
 
 
+def abandon(path):
+    """Close a change whose work stopped early, whatever state it reached."""
+    record = load(path)
+    if record["state"] == "Closed":
+        return record
+    message = f"Not successful: the run stopped while the change was in {record['state']}"
+    record["state"] = "Closed"
+    note(record, message)
+    _github_note(record, "Closed", message)
+    if record.get("snow_id"):
+        _snow("PATCH", f"change_request/{record['snow_id']}", {"work_notes": message})
+    save(path, record)
+    return record
+
+
 def note(record, message):
     record["log"].append({"time": f"{now():%Y-%m-%d %H:%M:%S} UTC", "state": record["state"], "note": message})
 

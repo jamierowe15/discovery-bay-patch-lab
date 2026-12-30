@@ -1,0 +1,24 @@
+name: Change request
+description: Planned patching work
+title: 'CHG: '
+body:
+  - type: textarea
+    id: why
+    attributes: {label: Why, description: Which advisories this closes}
+    validations: {required: true}
+  - type: textarea
+    id: risk
+    attributes: {label: Risk and impact}
+    validations: {required: true}
+  - type: input
+    id: window
+    attributes: {label: Window, placeholder: 'Sunday 02:00 to 04:00 Toronto time'}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps and tests}
+    validations: {required: true}
+  - type: textarea
+    id: backout
+    attributes: {label: Backout plan}
+    validations: {required: true}

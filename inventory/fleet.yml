@@ -1,4 +1,4 @@
-# Six servers, two environments, three RHEL versions. Production is patched only after dev passes.
+# Six servers, two environments, three major versions. Production is patched only after dev passes.
 all:
   vars:
     ansible_connection: community.docker.docker
@@ -8,11 +8,11 @@ all:
   children:
     dev:
       hosts:
-        dbay-dev-rhel8:
-        dbay-dev-rhel9:
-        dbay-dev-rhel10:
+        dbay-dev-el8:
+        dbay-dev-el9:
+        dbay-dev-el10:
     prod:
       hosts:
-        dbay-prod-app-rhel8:
-        dbay-prod-web-rhel9:
-        dbay-prod-db-rhel10:
+        dbay-prod-app-el8:
+        dbay-prod-web-el9:
+        dbay-prod-db-el10:

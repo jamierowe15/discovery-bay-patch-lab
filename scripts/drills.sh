@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 evidence=${EVIDENCE:-evidence}
 mkdir -p "$evidence/drills"
-hosts=(dbay-dev-rhel8 dbay-dev-rhel9 dbay-dev-rhel10)
+hosts=(dbay-dev-el8 dbay-dev-el9 dbay-dev-el10)
 only='--disablerepo=* --enablerepo=practice'
 
 on() { docker exec "$host" bash -c "$1" 2>&1; }          # run on the server
@@ -24,7 +24,7 @@ finish_host() { if ((${#failed[@]})); then bad+=("$host: ${failed[*]}"); else go
 finish() {
   local result=pass; ((good == ${#hosts[@]})) || result=fail
   python3 -m patchlab --evidence "$evidence" check "core.drill_$drill" $result \
-    "${2:-Broken, diagnosed and fixed} on $good of ${#hosts[@]} RHEL versions${bad:+. Problem: ${bad[*]}}"
+    "${2:-Broken, diagnosed and fixed} on $good of ${#hosts[@]} major versions${bad:+. Problem: ${bad[*]}}"
 }
 
 for host in "${hosts[@]}"; do scripts/practice-repo.sh off "$host"; scripts/practice-repo.sh on "$host"; done
@@ -105,10 +105,10 @@ done; finish "" "Bad update caught and rolled back"
 
 start gate
 # The same roles that patch the fleet must stop when an update breaks the application.
-host=dbay-dev-rhel9; hosts=(dbay-dev-rhel9); failed=()
+host=dbay-dev-el9; hosts=(dbay-dev-el9); failed=()
 cat > "$evidence/drills/.gate.yml" <<'PLAY'
 - name: Patch with a faulty update waiting
-  hosts: dbay-dev-rhel9
+  hosts: dbay-dev-el9
   vars: { patch_scope: full, health_retries: 2 }
   roles: [precheck, patch, postcheck]
 PLAY
@@ -121,5 +121,5 @@ finish_host
 if ((good)); then result=pass; else result=fail; fi
 python3 -m patchlab --evidence "$evidence" check core.drill_gate $result "Post-check stopped the automation when an update made the application unhealthy"
 
-for host in dbay-dev-rhel8 dbay-dev-rhel9 dbay-dev-rhel10; do scripts/practice-repo.sh off "$host"; done
+for host in dbay-dev-el8 dbay-dev-el9 dbay-dev-el10; do scripts/practice-repo.sh off "$host"; done
 exit 0

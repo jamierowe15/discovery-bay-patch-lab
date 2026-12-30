@@ -16,14 +16,14 @@ Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL.
 </p>
 
 <p align="center">
-<a href="docs/tour/scan.md"><img src="docs/img/scan.svg" width="104" alt="Scan: the advisory analysis"></a>
-<a href="docs/tour/change.md"><img src="docs/img/change.svg" width="104" alt="Change: the change record"></a>
-<a href="docs/tour/patch.md"><img src="docs/img/patch.svg" width="104" alt="Patch: the Ansible playbook"></a>
-<a href="docs/tour/drills.md"><img src="docs/img/drills.svg" width="104" alt="Drills: six faults, broken and repaired"></a>
-<a href="docs/tour/kernel.md"><img src="docs/img/kernel.svg" width="104" alt="Kernel: patch, reboot and fallback"></a>
-<a href="docs/tour/satellite.md"><img src="docs/img/satellite.svg" width="104" alt="Satellite: Foreman with Katello"></a>
-<a href="docs/tour/automation.md"><img src="docs/img/aap.svg" width="104" alt="Automation: the AWX workflow"></a>
-<a href="docs/tour/reports.md"><img src="docs/img/report.svg" width="104" alt="Reports: the dashboard"></a>
+<a href="docs/tour/scan.md"><img src="docs/img/scan.svg" width="98" alt="Scan: the advisory analysis"></a>
+<a href="docs/tour/change.md"><img src="docs/img/change.svg" width="98" alt="Change: the change record"></a>
+<a href="docs/tour/patch.md"><img src="docs/img/patch.svg" width="98" alt="Patch: the Ansible playbook"></a>
+<a href="docs/tour/drills.md"><img src="docs/img/drills.svg" width="98" alt="Drills: six faults, broken and repaired"></a>
+<a href="docs/tour/kernel.md"><img src="docs/img/kernel.svg" width="98" alt="Kernel: patch, reboot and fallback"></a>
+<a href="docs/tour/satellite.md"><img src="docs/img/satellite.svg" width="98" alt="Satellite: Foreman with Katello"></a>
+<a href="docs/tour/automation.md"><img src="docs/img/aap.svg" width="98" alt="Automation: the AWX workflow"></a>
+<a href="docs/tour/reports.md"><img src="docs/img/report.svg" width="98" alt="Reports: the dashboard"></a>
 </p>
 
 ## <a href="docs/tour/drills.md"><img src="docs/img/head-watch.svg" width="38" align="center" alt="The drills"></a> Watch a broken update get fixed

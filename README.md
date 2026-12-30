@@ -16,21 +16,21 @@ Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL.
 </p>
 
 <p align="center">
-<a href="patchlab/engine.py"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
-<a href="patchlab/change.py"><img src="docs/img/change.svg" width="96" alt="Change: the change record"></a>
-<a href="playbooks/patch-cycle.yml"><img src="docs/img/patch.svg" width="96" alt="Patch: the Ansible playbook"></a>
-<a href="scripts/drills.sh"><img src="docs/img/drills.svg" width="96" alt="Drills: six faults, broken and repaired"></a>
-<a href="scripts/kernel-lab.sh"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
-<a href="scripts/satellite-lab.sh"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
-<a href="aap/configure.py"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
-<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/dashboard.html"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
+<a href="docs/tour/scan.md"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
+<a href="docs/tour/change.md"><img src="docs/img/change.svg" width="96" alt="Change: the change record"></a>
+<a href="docs/tour/patch.md"><img src="docs/img/patch.svg" width="96" alt="Patch: the Ansible playbook"></a>
+<a href="docs/tour/drills.md"><img src="docs/img/drills.svg" width="96" alt="Drills: six faults, broken and repaired"></a>
+<a href="docs/tour/kernel.md"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
+<a href="docs/tour/satellite.md"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
+<a href="docs/tour/automation.md"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
+<a href="docs/tour/reports.md"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
 </p>
 
-## Watch a drill
+## Watch a broken update get fixed
 
 <a href="scripts/drills.sh"><img src="docs/img/terminal.svg" width="100%" alt="Terminal: a dependency conflict is found, traced to a vendor agent, and fixed"></a>
 
-A vendor agent refuses to let a vulnerable library go. This is a shortened transcript. [Read how it is solved](docs/kb/KB-03-dependency-conflict.md).
+This error is on purpose: a vendor agent refuses to let a vulnerable library go. Watch to the end to see it fixed. This is a shortened transcript. [Read how it is solved](docs/kb/KB-03-dependency-conflict.md).
 
 <a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
 
@@ -53,7 +53,7 @@ flowchart LR
 
 The servers start from old AlmaLinux images and are patched from its public repositories, so the advisories and CVEs are real. Each ticket also looks up the matching Red Hat advisory (RHSA).
 
-[Take the tour](docs/TOUR.md), or [see how all the parts fit together](docs/ARCHITECTURE.md).
+[Take the tour](docs/tour/scan.md), or [see how all the parts fit together](docs/ARCHITECTURE.md).
 
 <a href="https://jamierowe15.github.io/discovery-bay-patch-lab/#desk"><img src="docs/img/waves.svg" width="100%" alt=""></a>
 

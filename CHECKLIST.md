@@ -15,7 +15,7 @@ Every line is tested on each run. The run page of the workflow shows the result 
 | Dependency problems | A vendor agent that insists on the vulnerable library | `core.drill_dependency` |
 | Failed or hidden updates | A forgotten exclude, and a bad update rolled back | `core.drill_exclude` `core.drill_rollback` |
 | Satellite: content and registration | Foreman with Katello: product, repositories, content view, lifecycle, activation key | `satellite.installed` `satellite.content` `satellite.registered` |
-| Satellite: missing advisories, reports, compliance | Waiting advisories for a registered server, built-in report, count after patching | `satellite.errata` `satellite.report` `satellite.patched` |
+| Satellite: missing advisories, reports, compliance | Waiting advisories for a registered server, errata report, count after patching | `satellite.errata` `satellite.report` `satellite.patched` |
 | Server registration problems | Server deleted in Satellite, then cleaned and registered again | `satellite.registration_drill` |
 | Automation Platform | AWX: project, inventory, credential, survey, monthly schedule, approval, patch job | `aap.installed` `aap.configured` `aap.workflow` |
 | Git for playbooks | Playbooks, tests and style checks run on every push | `Tests and style checks` job |

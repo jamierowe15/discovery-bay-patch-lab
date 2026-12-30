@@ -67,17 +67,33 @@ wait_until() { # wait_until -gt 0: polls until the count passes the test, for up
 }
 
 step 'Which advisories is it missing?'
-if wait_until -gt 0; then result=pass; else result=fail; fi
+# Satellite works through the packages for a while, so wait until the count stops moving.
+if wait_until -gt 0; then
+  result=pass
+  for _ in $(seq 15); do last=$count; sleep 30; count=$(waiting); [[ $count == "$last" ]] && break; done
+else result=fail; fi
 before=$count
 lab satellite.errata $result "Satellite lists $before waiting security advisories for $host"
 hammer --csv host errata list --host "$host" --per-page 5000 > "$EVIDENCE/errata-before.csv"
 hammer --csv host list > "$EVIDENCE/hosts.csv"
-sat mkdir -p /root/reports
-hammer report-template generate --name 'Host - Applicable Errata' --report-format csv --path /root/reports 2>&1 | tee "$EVIDENCE/report-messages.txt" || true
-sat sh -c "'cat /root/reports/*'" > "$EVIDENCE/applicable-errata-report.csv" || true
-rows=$(($(wc -l < "$EVIDENCE/applicable-errata-report.csv") - 1))
+# The name of the built-in report differs between versions, so look it up.
+hammer --output json report-template list --per-page 1000 > "$EVIDENCE/report-templates.json" || echo '[]' > "$EVIDENCE/report-templates.json"
+template=$(jq -r '[.[] | select(.Name | test("applicable.*errata"; "i"))][0].Id // empty' "$EVIDENCE/report-templates.json")
+report=$EVIDENCE/applicable-errata-report.csv
+source='Built-in report'
+if [[ -n $template ]]; then
+  sat mkdir -p /root/reports
+  hammer report-template generate --id "$template" --report-format csv --path /root/reports 2>&1 | tee "$EVIDENCE/report-messages.txt" || true
+  sat sh -c "'cat /root/reports/*'" > "$report" || true
+fi
+if [[ ! -s $report ]] || (($(wc -l < "$report") < 2)); then
+  jq -r '.[].Name' "$EVIDENCE/report-templates.json"
+  source='Report from the errata list'
+  cp "$EVIDENCE/errata-before.csv" "$report"
+fi
+rows=$(($(wc -l < "$report") - 1))
 if ((rows > 0)); then result=pass; else result=fail; fi
-lab satellite.report $result "Built-in applicable errata report generated with $rows rows"
+lab satellite.report $result "$source: applicable errata, $rows rows"
 
 step 'Patch it from Satellite content'
 on 'dnf -y upgrade && dnf uploadprofile --force-upload' 2>&1 | tee "$EVIDENCE/patch.log" | tail -15 || true

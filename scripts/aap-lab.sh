@@ -37,6 +37,8 @@ if [[ $ready == no ]]; then
 fi
 lab aap.installed "$([[ $ready == yes ]] && echo pass || echo fail)" "AWX $(curl -sf "$AWX_URL/api/v2/ping/" | jq -r .version) answers on Kubernetes"
 [[ $ready == yes ]]
+# The web page can answer while the part that runs jobs is still starting
+kubectl -n awx rollout status deployment/awx-task --timeout=600s
 
 step 'Two out-of-date servers with SSH'
 base=$(old_image 9)

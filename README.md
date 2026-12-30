@@ -16,14 +16,14 @@ Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL.
 </p>
 
 <p align="center">
-<a href="docs/TOUR.md#scan"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
-<a href="docs/TOUR.md#change"><img src="docs/img/change.svg" width="96" alt="Change: the change record"></a>
-<a href="docs/TOUR.md#patch"><img src="docs/img/patch.svg" width="96" alt="Patch: the Ansible playbook"></a>
-<a href="docs/TOUR.md#drills"><img src="docs/img/drills.svg" width="96" alt="Drills: the knowledge base"></a>
-<a href="docs/TOUR.md#kernel"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
-<a href="docs/TOUR.md#satellite"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
-<a href="docs/TOUR.md#automation"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
-<a href="docs/TOUR.md#reports"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
+<a href="patchlab/engine.py"><img src="docs/img/scan.svg" width="96" alt="Scan: the advisory analysis"></a>
+<a href="patchlab/change.py"><img src="docs/img/change.svg" width="96" alt="Change: the change record"></a>
+<a href="playbooks/patch-cycle.yml"><img src="docs/img/patch.svg" width="96" alt="Patch: the Ansible playbook"></a>
+<a href="scripts/drills.sh"><img src="docs/img/drills.svg" width="96" alt="Drills: six faults, broken and repaired"></a>
+<a href="scripts/kernel-lab.sh"><img src="docs/img/kernel.svg" width="96" alt="Kernel: patch, reboot and fallback"></a>
+<a href="scripts/satellite-lab.sh"><img src="docs/img/satellite.svg" width="96" alt="Satellite: Foreman with Katello"></a>
+<a href="aap/configure.py"><img src="docs/img/aap.svg" width="96" alt="Automation: the AWX workflow"></a>
+<a href="https://jamierowe15.github.io/discovery-bay-patch-lab/dashboard.html"><img src="docs/img/report.svg" width="96" alt="Reports: the dashboard"></a>
 </p>
 
 ## Watch a drill

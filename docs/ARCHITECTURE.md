@@ -55,4 +55,5 @@ flowchart TB
 
 [Front page](../README.md) · [Take the tour](tour/scan.md) · [Monthly procedure](SOP-monthly-patching.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

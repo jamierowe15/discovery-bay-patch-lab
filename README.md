@@ -168,4 +168,5 @@ Met a patching fault that is not here? [Suggest a drill](CONTRIBUTING.md).
 
 [MIT](LICENSE). Use it, change it, learn from it.
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

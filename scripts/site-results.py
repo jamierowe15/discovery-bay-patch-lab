@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Turns the findings of the last run into the few numbers shown on the website."""
 import csv

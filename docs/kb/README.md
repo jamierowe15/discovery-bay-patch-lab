@@ -16,4 +16,5 @@
 
 [Front page](../../README.md) · [The drills](../tour/drills.md) · [Start: KB-01](KB-01-repository.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Two things a severity does not tell you: is the flaw being used by attackers, and has someone accepted the risk?"""
 import json

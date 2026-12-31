@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Decide, for each server and advisory: outstanding, superseded, remediated or unavailable.
 

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 import json
 from datetime import date, datetime, timedelta, timezone

@@ -35,4 +35,5 @@ Every line is tested on each run. The run page of the workflow shows the result 
 
 [Front page](README.md) · [Take the tour](docs/tour/scan.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

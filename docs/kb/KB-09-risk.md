@@ -35,4 +35,5 @@ An entry without an owner, a reason or an end date stops the run. After the end 
 
 [Back: KB-08](KB-08-superseded.md) · [Knowledge base](README.md) · [Front page](../../README.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

@@ -17,4 +17,5 @@ Until something is installed, a superseded Critical advisory still means the ser
 
 [Back: KB-07](KB-07-registration.md) · [Knowledge base](README.md) · [Front page](../../README.md) · [Next: KB-09](KB-09-risk.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

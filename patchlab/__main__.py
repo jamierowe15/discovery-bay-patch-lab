@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Command line: python -m patchlab COMMAND"""
 import argparse

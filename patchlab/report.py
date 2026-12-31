@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Compliance dashboard, workbook, presentation and summary from one before/after scan."""
 import csv

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """One small patching cycle through the command line: scan, change, tickets, reports and checklist."""
 import json

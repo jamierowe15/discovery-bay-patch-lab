@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 """Vulnerability tickets: what is wrong, how it was investigated, how it ended."""
 import json

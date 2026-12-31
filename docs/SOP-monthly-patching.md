@@ -45,4 +45,5 @@
 
 [Front page](../README.md) · [Knowledge base](kb/README.md) · [How the lab fits together](ARCHITECTURE.md)
 
+<!-- SPDX-FileCopyrightText: 2026 Jamie Rowe -->
 <!-- SPDX-License-Identifier: MIT -->

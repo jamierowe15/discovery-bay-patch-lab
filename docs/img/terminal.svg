@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 413" role="img" aria-label="A dependency conflict is found, traced to a vendor agent, and fixed by updating both packages together"><!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 413" role="img" aria-label="A dependency conflict is found, traced to a vendor agent, and fixed by updating both packages together"><!-- SPDX-FileCopyrightText: 2026 Jamie Rowe --><!-- SPDX-License-Identifier: MIT -->
 <style>.l{animation:in .25s backwards}@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){.l{animation:none}}</style>
 <rect width="920" height="413" rx="26" fill="#1b3444"/><path d="M0 46V26Q0 0 26 0H894Q920 0 920 26V46Z" fill="#28495c"/>
 <circle cx="30" cy="23" r="6.5" fill="#f08b7b"/><circle cx="53" cy="23" r="6.5" fill="#f2bd65"/><circle cx="76" cy="23" r="6.5" fill="#7ccf9f"/>

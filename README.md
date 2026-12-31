@@ -1,10 +1,10 @@
 <a href="https://jamierowe15.github.io/discovery-bay-patch-lab/"><img src="docs/img/banner.svg" alt="Discovery Bay Patch Lab. Find it, patch it, prove it." width="100%"></a>
 
 <p align="center">
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml/badge.svg" alt="Patching lab status"></a>
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/satellite.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/satellite.yml/badge.svg" alt="Satellite track status"></a>
-<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml"><img src="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml/badge.svg" alt="Automation Platform track status"></a>
-<a href="LICENSE"><img src="docs/img/pill-license.svg" height="34" alt="MIT license"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/lab.yml"><img src="https://jamierowe15.github.io/discovery-bay-patch-lab/status/lab.svg" height="64" alt="Patching lab: the latest result"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/satellite.yml"><img src="https://jamierowe15.github.io/discovery-bay-patch-lab/status/satellite.svg" height="64" alt="Satellite track: the latest result"></a>
+<a href="https://github.com/jamierowe15/discovery-bay-patch-lab/actions/workflows/aap.yml"><img src="https://jamierowe15.github.io/discovery-bay-patch-lab/status/aap.svg" height="64" alt="Automation Platform track: the latest result"></a>
+<a href="LICENSE"><img src="docs/img/card-license.svg" height="64" alt="MIT license, free to use"></a>
 </p>
 
 Six out-of-date servers on AlmaLinux 8, 9 and 10, which are built to match RHEL. This lab scans them for missing security advisories, raises a change, patches them with Ansible, checks that nothing broke, and reports the result. It runs entirely on GitHub.
